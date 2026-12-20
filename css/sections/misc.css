@@ -1,0 +1,57 @@
+/* ==========================================================
+   Дрібні секції: етапи роботи, відгуки, футер
+   ========================================================== */
+
+/* ---------- Етапи ---------- */
+.steps {
+  list-style: none; padding: 0; margin: 0;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;
+  counter-reset: step;
+}
+.step {
+  position: relative;
+  padding: 30px 26px;
+  background: var(--c-surface);
+  border-radius: var(--r-lg);
+  box-shadow: var(--sh-sm);
+  border-top: 3px solid var(--c-gold);
+}
+.step__num { font-family: var(--f-display); font-size: 44px; font-weight: 700; color: var(--c-gold); line-height: 1; }
+.step h3 { font-family: var(--f-display); font-size: 24px; margin: 12px 0 8px; }
+.step p { font-size: 14px; color: var(--c-ink-soft); margin: 0; }
+@media (max-width: 960px) { .steps { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .steps { grid-template-columns: 1fr; } }
+
+/* ---------- Відгуки ---------- */
+.reviews__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+.review { padding: 30px; position: relative; }
+.review::before {
+  content: "“";
+  position: absolute; top: 4px; right: 22px;
+  font-family: var(--f-display); font-size: 96px; line-height: 1;
+  color: var(--c-gold); opacity: .35;
+}
+.review__stars { color: var(--c-gold); letter-spacing: 3px; margin-bottom: 12px; }
+.review__text { font-family: var(--f-display); font-size: 20px; font-style: italic; line-height: 1.45; }
+.review__author { display: flex; align-items: center; gap: 12px; margin-top: 18px; font-size: 14px; }
+.review__avatar {
+  width: 40px; height: 40px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--c-dark); color: var(--c-gold-light); font-weight: 700;
+}
+.review__author small { display: block; color: var(--c-ink-mute); }
+
+/* ---------- Футер ---------- */
+.footer { background: var(--c-dark); color: var(--c-on-dark); padding: 48px 0; }
+.footer__inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+.logo--light span { color: var(--c-gold); }
+.insta-link {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 9px 18px;
+  border: 1px solid rgba(var(--rgb-gold-light), .25);
+  border-radius: var(--r-pill);
+  font-size: 14px;
+  transition: border-color .25s, color .25s;
+}
+.insta-link:hover { border-color: var(--c-gold); color: var(--c-gold-light); }
+.footer__copy { margin: 0; font-size: 13px; opacity: .6; }

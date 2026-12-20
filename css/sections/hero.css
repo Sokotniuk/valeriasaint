@@ -1,0 +1,81 @@
+/* ==========================================================
+   Hero: темний фон + видошукач (css/sections/viewfinder.css)
+   + «металевий» золотий заголовок з відблиском
+   ========================================================== */
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  color: var(--c-on-dark);
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 35%, var(--c-dark-glow) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 50% at 85% 90%, rgba(var(--rgb-accent), .25), transparent 70%),
+    var(--c-dark);
+}
+
+
+/* Затемнення по краях, щоб текст по центру читався */
+.hero__vignette {
+  position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse 55% 45% at 50% 50%, rgba(var(--rgb-dark), .55), transparent 75%);
+}
+
+.hero__content {
+  position: relative; z-index: 2;
+  text-align: center;
+  padding-top: var(--header-h);
+}
+
+.hero__eyebrow {
+  font-size: 12px; letter-spacing: .3em; text-transform: uppercase;
+  color: var(--c-gold-light); opacity: .8;
+  margin-bottom: 18px;
+}
+
+.hero__title {
+  font-family: var(--f-display);
+  font-weight: 700;
+  font-size: clamp(56px, 12vw, 168px);
+  line-height: .95;
+  letter-spacing: -.02em;
+  /* золотий «металік» + рухомий відблиск */
+  background:
+    linear-gradient(105deg, transparent 40%, rgba(255, 240, 236, .85) 50%, transparent 60%) 0 0 / 250% 100% no-repeat,
+    linear-gradient(180deg, #fde9e3 0%, #ebb4a9 38%, #a35d68 55%, #f3c7bc 72%, #c4878b 100%);
+  -webkit-background-clip: text;
+          background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 6px 24px rgba(0, 0, 0, .45)) drop-shadow(0 0 40px rgba(var(--rgb-gold), .18));
+  animation: shine 6s ease-in-out infinite;
+}
+@keyframes shine {
+  0%, 60% { background-position: 150% 0, 0 0; }
+  100%    { background-position: -100% 0, 0 0; }
+}
+
+.hero__lead {
+  max-width: 560px;
+  margin: 22px auto 28px;
+  font-size: 18px;
+  color: rgba(var(--rgb-cream), .82);
+}
+
+.hero__actions { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 34px; }
+
+.scroll-down {
+  position: absolute; left: 50%; bottom: 32px; z-index: 2;
+  width: 46px; height: 46px;
+  display: grid; place-items: center;
+  border: 1px solid rgba(var(--rgb-gold-light), .4);
+  border-radius: 50%;
+  color: var(--c-gold-light);
+  transform: translateX(-50%);
+  animation: bob 2.4s ease-in-out infinite;
+}
+@keyframes bob { 50% { transform: translate(-50%, 6px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__title, .scroll-down { animation: none; }
+}

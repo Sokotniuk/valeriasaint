@@ -1,0 +1,71 @@
+/* ==========================================================
+   Прайс: картки пакетів + додаткові опції
+   ========================================================== */
+.price-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  align-items: stretch;
+}
+
+.price-card {
+  position: relative;
+  display: flex; flex-direction: column;
+  padding: 34px 30px 30px;
+  background: var(--c-surface);
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-lg);
+  box-shadow: var(--sh-md);
+  transition: transform .35s var(--ease), box-shadow .35s var(--ease);
+  animation: fade-up .55s var(--ease) both;
+}
+.price-card:hover { transform: translateY(-6px); box-shadow: var(--sh-lg); }
+
+/* Рекомендований пакет — темна картка з золотом */
+.price-card--featured {
+  background: linear-gradient(170deg, var(--c-dark-2), var(--c-dark));
+  color: var(--c-on-dark);
+  border-color: rgba(var(--rgb-gold), .45);
+  box-shadow: var(--sh-lg), 0 0 0 1px rgba(var(--rgb-gold), .15);
+}
+.price-card__badge {
+  position: absolute; top: -13px; left: 50%; transform: translateX(-50%);
+  padding: 5px 16px;
+  border-radius: var(--r-pill);
+  background: linear-gradient(135deg, var(--c-gold-light), var(--c-gold));
+  color: var(--c-dark);
+  font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+  box-shadow: var(--sh-gold);
+  white-space: nowrap;
+}
+
+.price-card__name { font-family: var(--f-display); font-size: 30px; font-weight: 600; }
+.price-card__desc { font-size: 14px; color: var(--c-ink-soft); margin: 6px 0 20px; }
+.price-card--featured .price-card__desc { color: rgba(var(--rgb-cream), .7); }
+
+.price-card__price { display: flex; align-items: baseline; gap: 6px; margin-bottom: 22px; padding-bottom: 22px; border-bottom: 1px dashed var(--c-line); }
+.price-card--featured .price-card__price { border-color: rgba(var(--rgb-cream), .18); }
+.price-card__price strong { font-family: var(--f-display); font-size: 48px; line-height: 1; color: var(--c-accent); }
+.price-card--featured .price-card__price strong { color: var(--c-gold); }
+.price-card__price span { font-size: 15px; color: var(--c-ink-mute); }
+
+.price-card__meta { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 18px; font-size: 13px; font-weight: 600; }
+.price-card__meta span { padding: 4px 10px; border-radius: var(--r-sm); background: var(--c-bg-alt); }
+.price-card--featured .price-card__meta span { background: rgba(255, 255, 255, .07); }
+
+.price-card__list { list-style: none; padding: 0; margin: 0 0 28px; flex: 1; }
+.price-card__list li { position: relative; padding-left: 26px; margin-bottom: 10px; font-size: 15px; }
+.price-card__list li::before {
+  content: ""; position: absolute; left: 0; top: 7px;
+  width: 14px; height: 8px;
+  border-left: 2px solid var(--c-accent); border-bottom: 2px solid var(--c-accent);
+  transform: rotate(-45deg);
+}
+.price-card--featured .price-card__list li::before { border-color: var(--c-gold); }
+
+/* ---------- Додаткові опції ---------- */
+.addons { margin-top: 56px; padding: 32px; border-radius: var(--r-lg); border: 1px dashed rgba(var(--rgb-accent), .35); }
+.addons__title { font-family: var(--f-display); font-size: 26px; margin-bottom: 16px; }
+.addons__list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px 32px; }
+.addons__list li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--c-line); font-size: 15px; }
+.addons__list strong { color: var(--c-accent); white-space: nowrap; }

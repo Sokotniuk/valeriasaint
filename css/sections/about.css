@@ -1,0 +1,50 @@
+/* ==========================================================
+   Про мене
+   ========================================================== */
+.about__grid {
+  display: grid;
+  grid-template-columns: 5fr 6fr;
+  gap: clamp(40px, 6vw, 90px);
+  align-items: center;
+}
+
+.about__photo { position: relative; }
+.about__photo .photo-frame {
+  aspect-ratio: 4 / 5;
+  border-radius: 200px 200px var(--r-lg) var(--r-lg); /* арка */
+  box-shadow: var(--sh-lg);
+}
+/* золота рамка-обводка зі зсувом */
+.about__photo::before {
+  content: "";
+  position: absolute; inset: 18px -18px -18px 18px;
+  border: 1px solid var(--c-gold);
+  border-radius: 200px 200px var(--r-lg) var(--r-lg);
+  z-index: -1;
+}
+
+.about__badge {
+  position: absolute; right: -20px; bottom: 40px;
+  padding: 18px 22px;
+  background: var(--c-dark);
+  color: var(--c-on-dark);
+  border-radius: var(--r-md);
+  box-shadow: var(--sh-lg);
+  text-align: center;
+}
+.about__badge strong { display: block; font-family: var(--f-display); font-size: 38px; line-height: 1; color: var(--c-gold); }
+.about__badge span { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; opacity: .8; }
+
+.about__text .section-title { margin-bottom: 22px; }
+.about__text p { color: var(--c-ink-soft); }
+
+.stats { display: flex; gap: 36px; list-style: none; padding: 26px 0 0; margin: 26px 0 0; border-top: 1px solid var(--c-line); }
+.stats strong { display: block; font-family: var(--f-display); font-size: 42px; line-height: 1; color: var(--c-accent); }
+.stats span { font-size: 13px; color: var(--c-ink-soft); }
+
+@media (max-width: 860px) {
+  .about__grid { grid-template-columns: 1fr; }
+  .about__photo { max-width: 420px; margin-inline: auto; width: 100%; }
+  .about__badge { right: 0; }
+  .stats { gap: 22px; flex-wrap: wrap; }
+}

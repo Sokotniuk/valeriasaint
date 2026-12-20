@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Демо-версія: не показувати в пошуку. Прибрати перед справжнім запуском -->
+  <meta name="robots" content="noindex, nofollow" />
+  <!-- title і description підставляє js/i18n згідно з обраною мовою -->
+  <title>ValeriaSaint</title>
+  <meta name="description" content="" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Порядок важливий: змінні → база → загальні компоненти → секції -->
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/sections/header.css" />
+  <link rel="stylesheet" href="css/sections/hero.css" />
+  <link rel="stylesheet" href="css/sections/viewfinder.css" />
+  <link rel="stylesheet" href="css/sections/about.css" />
+  <link rel="stylesheet" href="css/sections/newyear.css" />
+  <link rel="stylesheet" href="css/sections/portfolio.css" />
+  <link rel="stylesheet" href="css/sections/pricing.css" />
+  <link rel="stylesheet" href="css/sections/rules.css" />
+  <link rel="stylesheet" href="css/sections/booking.css" />
+  <link rel="stylesheet" href="css/sections/misc.css" />
+
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+
+  <!-- ============ HEADER ============ -->
+  <header class="header" data-header>
+    <div class="container header__inner">
+      <a href="#top" class="logo" data-brand-short>Valeria<span>Saint</span></a>
+
+      <nav class="nav" data-nav>
+        <a href="#about" class="nav__link" data-i18n="nav.about"></a>
+        <a href="#newyear" class="nav__link nav__link--accent" data-i18n="nav.newyear"></a>
+        <a href="#portfolio" class="nav__link" data-i18n="nav.portfolio"></a>
+        <a href="#pricing" class="nav__link" data-i18n="nav.pricing"></a>
+        <a href="#process" class="nav__link" data-i18n="nav.process"></a>
+        <a href="#rules" class="nav__link" data-i18n="nav.rules"></a>
+        <a href="#booking" class="btn btn--primary btn--sm nav__cta" data-i18n="nav.book"></a>
+      </nav>
+
+      <div class="header__tools">
+        <div class="lang" data-lang-switch></div>
+        <button class="burger" type="button" aria-expanded="false" data-burger data-i18n-aria="nav.menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ============ HERO (анімація пелюсток тільки тут) ============ -->
+    <section class="hero" data-hero>
+      <!-- Видошукач камери: рамка, сітка третин, параметри зйомки (js/modules/viewfinder.js) -->
+      <div class="vf" data-viewfinder aria-hidden="true">
+        <div class="vf__grid"></div>
+        <span class="vf__corner vf__corner--tl"></span>
+        <span class="vf__corner vf__corner--tr"></span>
+        <span class="vf__corner vf__corner--bl"></span>
+        <span class="vf__corner vf__corner--br"></span>
+        <div class="vf__top">
+          <span class="vf__mode"><i class="vf__dot"></i>AF-S</span>
+          <span class="vf__wb">AWB · ☀ 5600K</span>
+          <span class="vf__battery"><i></i></span>
+        </div>
+        <div class="vf__bottom">
+          <span data-vf="aperture">f/1.8</span>
+          <span data-vf="shutter">1/250</span>
+          <span class="vf__meter"><span class="vf__scale">-2 · · · 0 · · · +2</span><i class="vf__needle" data-vf-needle></i></span>
+          <span data-vf="iso">ISO 100</span>
+          <span class="vf__shots">[<b data-vf="shots">520</b>]</span>
+        </div>
+        <div class="vf__flash" data-vf-flash></div>
+      </div>
+      <div class="hero__vignette" aria-hidden="true"></div>
+
+      <div class="container hero__content">
+        <p class="hero__eyebrow" data-i18n="hero.eyebrow"></p>
+        <!-- Рамка автофокусу навколо імені -->
+        <div class="focus" data-focus>
+          <div class="focus__subject"><h1 class="hero__title" data-brand>ValeriaSaint</h1></div>
+          <div class="focus__frame" aria-hidden="true">
+            <span class="focus__c focus__c--tl"></span><span class="focus__c focus__c--tr"></span>
+            <span class="focus__c focus__c--bl"></span><span class="focus__c focus__c--br"></span>
+            <span class="focus__point"></span>
+          </div>
+        </div>
+        <p class="hero__lead" data-i18n="hero.lead"></p>
+
+
+        <div class="hero__actions">
+          <a href="#booking" class="btn btn--gold" data-i18n="hero.book"></a>
+          <a href="#portfolio" class="btn btn--ghost-light" data-i18n="hero.works"></a>
+        </div>
+      </div>
+
+      <a href="#about" class="scroll-down" data-i18n-aria="hero.scroll">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="section about" id="about">
+      <div class="container about__grid">
+        <div class="about__photo reveal">
+          <div class="photo-frame" data-about-photo></div>
+          <div class="about__badge">
+            <strong data-years>n</strong>
+            <span data-i18n="about.years"></span>
+          </div>
+        </div>
+
+        <div class="about__text reveal">
+          <p class="eyebrow" data-i18n="about.eyebrow"></p>
+          <h2 class="section-title" data-i18n-html="about.title"></h2>
+          <p data-i18n="about.p1"></p>
+          <p data-i18n="about.p2"></p>
+
+          <ul class="stats">
+            <li><strong data-count="100">0</strong><span data-i18n="about.statShoots"></span></li>
+            <li><strong data-count="14">0</strong><span data-i18n="about.statDays"></span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ NEW YEAR STUDIO (сезонний блок) ============ -->
+    <section class="newyear" id="newyear">
+      <div class="garland" data-garland aria-hidden="true"></div>
+      <div class="container newyear__grid">
+        <div class="newyear__text reveal">
+          <p class="eyebrow eyebrow--gold" data-i18n="newyear.eyebrow"></p>
+          <h2 class="section-title" data-i18n-html="newyear.title"></h2>
+          <p class="newyear__lead" data-i18n="newyear.lead"></p>
+
+          <ul class="newyear__features" data-newyear-features></ul>
+
+          <div class="newyear__actions">
+            <button type="button" class="btn btn--gold" data-newyear-cta data-i18n="newyear.cta"></button>
+            <a href="#booking" class="btn btn--ghost-light" data-newyear-book data-i18n="newyear.book"></a>
+          </div>
+          <p class="newyear__note" data-i18n="newyear.note"></p>
+        </div>
+
+        <div class="newyear__side reveal">
+          <div class="newyear__photo" data-newyear-photo></div>
+          <div class="newyear__tips card">
+            <h3 data-i18n="newyear.tipsTitle"></h3>
+            <ul data-newyear-tips></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PORTFOLIO ============ -->
+    <section class="section portfolio" id="portfolio">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow" data-i18n="portfolio.eyebrow"></p>
+          <h2 class="section-title" data-i18n="portfolio.title"></h2>
+        </div>
+
+        <div class="filters reveal" role="tablist" data-portfolio-filters></div>
+        <div class="gallery" data-portfolio-grid></div>
+      </div>
+    </section>
+
+    <!-- ============ PRICING ============ -->
+    <section class="section pricing" id="pricing">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow" data-i18n="pricing.eyebrow"></p>
+          <h2 class="section-title" data-i18n="pricing.title"></h2>
+          <p class="section-sub" data-i18n="pricing.sub"></p>
+        </div>
+
+        <div class="tabs reveal" role="tablist" data-pricing-tabs></div>
+        <div class="price-grid" data-pricing-grid></div>
+
+        <div class="addons reveal">
+          <h3 class="addons__title" data-i18n="pricing.addonsTitle"></h3>
+          <ul class="addons__list" data-addons-list></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROCESS ============ -->
+    <section class="section process" id="process">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow" data-i18n="process.eyebrow"></p>
+          <h2 class="section-title" data-i18n="process.title"></h2>
+        </div>
+        <ol class="steps">
+          <li class="step reveal"><span class="step__num">01</span><h3 data-i18n="process.s1t"></h3><p data-i18n="process.s1d"></p></li>
+          <li class="step reveal"><span class="step__num">02</span><h3 data-i18n="process.s2t"></h3><p data-i18n="process.s2d"></p></li>
+          <li class="step reveal"><span class="step__num">03</span><h3 data-i18n="process.s3t"></h3><p data-i18n="process.s3d"></p></li>
+          <li class="step reveal"><span class="step__num">04</span><h3 data-i18n="process.s4t"></h3><p data-i18n="process.s4d"></p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ RULES ============ -->
+    <section class="section rules" id="rules">
+      <div class="container container--narrow">
+        <div class="rules__card card reveal">
+          <div class="rules__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+          </div>
+          <p class="eyebrow" data-i18n="rules.eyebrow"></p>
+          <h2 class="section-title" data-i18n="rules.title"></h2>
+          <ul class="rules__list" data-rules></ul>
+          <p class="rules__thanks" data-i18n="rules.thanks"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ REVIEWS ============ -->
+    <section class="section reviews" id="reviews">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow" data-i18n="reviews.eyebrow"></p>
+          <h2 class="section-title" data-i18n="reviews.title"></h2>
+        </div>
+        <div class="reviews__grid" data-reviews></div>
+      </div>
+    </section>
+
+    <!-- ============ BOOKING / ORDER ============ -->
+    <section class="section booking" id="booking">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow" data-i18n="booking.eyebrow"></p>
+          <h2 class="section-title" data-i18n="booking.title"></h2>
+          <p class="section-sub" data-i18n="booking.sub"></p>
+        </div>
+
+        <div class="booking__grid">
+          <form class="card form" data-booking-form novalidate>
+            <fieldset class="form__group">
+              <legend data-i18n="booking.legendShoot"></legend>
+              <div class="form__row">
+                <label class="field">
+                  <span class="field__label" data-i18n="booking.category"></span>
+                  <select name="category" required data-category-select></select>
+                </label>
+                <label class="field">
+                  <span class="field__label" data-i18n="booking.package"></span>
+                  <select name="package" required data-package-select></select>
+                </label>
+              </div>
+              <!-- Дата і час: лише вільні слоти з розкладу (js/modules/booking.js + calendar.js) -->
+              <div class="form__row form__row--schedule">
+                <div class="field">
+                  <span class="field__label" data-i18n="booking.date"></span>
+                  <div class="cal" data-calendar></div>
+                  <input type="hidden" name="date" />
+                  <span class="field__error"></span>
+                </div>
+                <div class="field">
+                  <span class="field__label" data-i18n="booking.time"></span>
+                  <div class="slots" data-slots></div>
+                  <input type="hidden" name="time" />
+                  <span class="field__error"></span>
+                </div>
+              </div>
+              <p class="schedule-note" data-schedule-note hidden></p>
+              <label class="field">
+                <span class="field__label"><span data-i18n="booking.location"></span> <small data-i18n="booking.optional"></small></span>
+                <input type="text" name="location" data-i18n-placeholder="booking.locationPh" />
+              </label>
+            </fieldset>
+
+            <fieldset class="form__group">
+              <legend data-i18n="booking.legendExtra"></legend>
+              <div class="checks" data-addons-checks></div>
+            </fieldset>
+
+            <fieldset class="form__group">
+              <legend data-i18n="booking.legendContacts"></legend>
+              <div class="form__row">
+                <label class="field">
+                  <span class="field__label" data-i18n="booking.name"></span>
+                  <input type="text" name="name" required autocomplete="name" />
+                  <span class="field__error"></span>
+                </label>
+                <label class="field">
+                  <span class="field__label" data-i18n="booking.phone"></span>
+                  <input type="tel" name="phone" required autocomplete="tel" placeholder="+421 / +380" />
+                  <span class="field__error"></span>
+                </label>
+              </div>
+              <div class="field">
+                <span class="field__label" data-i18n="booking.messenger"></span>
+                <div class="segmented">
+                  <label><input type="radio" name="messenger" value="Instagram" checked /><span>Instagram</span></label>
+                  <label><input type="radio" name="messenger" value="call" /><span data-i18n="booking.call"></span></label>
+                </div>
+              </div>
+              <label class="field">
+                <span class="field__label" data-i18n="booking.comment"></span>
+                <textarea name="comment" rows="3" data-i18n-placeholder="booking.commentPh"></textarea>
+              </label>
+              <label class="check check--agree">
+                <input type="checkbox" name="agree" required />
+                <span data-i18n="booking.agree"></span>
+              </label>
+              <span class="field__error" data-agree-error></span>
+            </fieldset>
+
+            <button type="submit" class="btn btn--primary btn--block" data-submit data-i18n="booking.submit"></button>
+          </form>
+
+          <aside class="card summary" data-summary>
+            <h3 class="summary__title" data-i18n="booking.summaryTitle"></h3>
+            <dl class="summary__list" data-summary-list></dl>
+            <div class="summary__total">
+              <span data-i18n="booking.total"></span>
+              <strong data-summary-total>—</strong>
+            </div>
+            <p class="summary__note" data-i18n="booking.note"></p>
+
+            <div class="my-orders" data-my-orders hidden>
+              <h4 data-i18n="booking.myOrders"></h4>
+              <ul data-my-orders-list></ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <a href="#top" class="logo logo--light" data-brand-short>Valeria<span>Saint</span></a>
+      <a class="insta-link" data-instagram target="_blank" rel="noopener"></a>
+      <p class="footer__copy">© <span data-year></span> <span data-brand-plain>ValeriaSaint</span>. <span data-i18n="footer.rights"></span></p>
+    </div>
+  </footer>
+
+  <!-- ============ LIGHTBOX ============ -->
+  <div class="lightbox" data-lightbox hidden>
+    <button class="lightbox__close" type="button" data-lb-close data-i18n-aria="portfolio.close">×</button>
+    <button class="lightbox__nav lightbox__nav--prev" type="button" data-lb-prev data-i18n-aria="portfolio.prev">‹</button>
+    <figure class="lightbox__figure">
+      <div class="lightbox__media" data-lb-media></div>
+      <figcaption class="lightbox__caption" data-lb-caption></figcaption>
+    </figure>
+    <button class="lightbox__nav lightbox__nav--next" type="button" data-lb-next data-i18n-aria="portfolio.next">›</button>
+  </div>
+
+  <!-- ============ ORDER SUCCESS MODAL ============ -->
+  <div class="modal" data-modal hidden>
+    <div class="modal__card card">
+      <div class="modal__icon">✓</div>
+      <h3 data-i18n="modal.title"></h3>
+      <p class="modal__when" data-order-when></p>
+      <p class="modal__text" data-i18n="modal.text"></p>
+      <div class="modal__actions">
+        <button type="button" class="btn btn--primary" data-copy-order data-i18n="modal.copy"></button>
+        <a class="btn btn--outline" data-instagram-dm target="_blank" rel="noopener" data-i18n="modal.open"></a>
+      </div>
+      <button type="button" class="modal__close" data-modal-close data-i18n="modal.close"></button>
+    </div>
+  </div>
+
+  <div class="toast" data-toast hidden></div>
+</body>
+</html>

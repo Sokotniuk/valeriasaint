@@ -1,0 +1,118 @@
+/* ==========================================================
+   Видошукач у hero (js/modules/viewfinder.js):
+   рамка кадру, сітка третин, параметри зйомки внизу,
+   рамка автофокусу навколо імені, спалах по кліку.
+   ========================================================== */
+.vf {
+  --vf-ink: rgba(var(--rgb-cream), .7);
+  --vf-gap: clamp(14px, 3vw, 36px);
+  position: absolute;
+  inset: calc(var(--header-h) + 6px) var(--vf-gap) var(--vf-gap);
+  z-index: 1;
+  pointer-events: none;
+  font: 500 12px/1 var(--f-body);
+  letter-spacing: .14em;
+  color: var(--vf-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Сітка третин — ледь помітна */
+.vf__grid {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(90deg, transparent calc(33.33% - .5px), rgba(var(--rgb-cream), .07) 0 calc(33.33% + .5px), transparent 0 calc(66.66% - .5px), rgba(var(--rgb-cream), .07) 0 calc(66.66% + .5px), transparent 0),
+    linear-gradient(180deg, transparent calc(33.33% - .5px), rgba(var(--rgb-cream), .07) 0 calc(33.33% + .5px), transparent 0 calc(66.66% - .5px), rgba(var(--rgb-cream), .07) 0 calc(66.66% + .5px), transparent 0);
+}
+
+/* Кути кадру */
+.vf__corner {
+  position: absolute; width: 34px; height: 34px;
+  border: 0 solid rgba(var(--rgb-cream), .45);
+}
+.vf__corner--tl { top: 0; left: 0; border-width: 1.5px 0 0 1.5px; }
+.vf__corner--tr { top: 0; right: 0; border-width: 1.5px 1.5px 0 0; }
+.vf__corner--bl { bottom: 0; left: 0; border-width: 0 0 1.5px 1.5px; }
+.vf__corner--br { bottom: 0; right: 0; border-width: 0 1.5px 1.5px 0; }
+
+/* Верхній і нижній рядки параметрів */
+.vf__top, .vf__bottom {
+  position: absolute; left: 50px; right: 50px;
+  display: flex; align-items: center; justify-content: space-between; gap: 18px;
+}
+.vf__top { top: 10px; }
+/* низ: параметри по краях, центр вільний для кнопки «гортати вниз» */
+.vf__bottom { bottom: 10px; justify-content: flex-start; gap: clamp(14px, 3vw, 38px); font-size: 13px; }
+.vf__bottom [data-vf="shutter"] { margin-right: auto; }
+
+.vf__mode { display: inline-flex; align-items: center; gap: 8px; }
+.vf__dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--c-gold);
+  opacity: .35;
+  transition: opacity .3s, background .3s, box-shadow .3s;
+}
+[data-locked] .vf__dot { opacity: 1; background: #9fd08a; box-shadow: 0 0 8px #9fd08a; }
+
+.vf__battery {
+  position: relative; width: 24px; height: 11px;
+  border: 1.5px solid var(--vf-ink); border-radius: 2px;
+}
+.vf__battery::after { content: ''; position: absolute; right: -4px; top: 2px; width: 2px; height: 4px; background: var(--vf-ink); border-radius: 0 1px 1px 0; }
+.vf__battery i { position: absolute; inset: 1.5px; right: 30%; background: var(--vf-ink); border-radius: 1px; }
+
+[data-vf] { transition: color .3s; }
+[data-vf].is-changed { color: var(--c-gold-light); }
+
+/* Експонометр */
+.vf__meter { position: relative; padding-bottom: 8px; letter-spacing: .08em; font-size: 11px; opacity: .85; }
+.vf__needle {
+  position: absolute; bottom: 0; left: 50%;
+  width: 2px; height: 6px; margin-left: -1px;
+  background: var(--c-gold-light);
+  transition: left .8s cubic-bezier(.3, .7, .3, 1);
+}
+
+/* Спалах при «знімку» */
+.vf__flash {
+  position: fixed; inset: 0;
+  background: #fff8f5;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---------- Рамка автофокусу навколо імені ---------- */
+.focus { position: relative; display: inline-block; padding: .06em .3em; }
+.focus__subject { will-change: filter, transform; }
+
+.focus__frame { position: absolute; inset: 0; pointer-events: none; will-change: transform, opacity; }
+.focus__c {
+  position: absolute; width: clamp(18px, 2.4vw, 30px); height: clamp(18px, 2.4vw, 30px);
+  border: 0 solid rgba(var(--rgb-cream), .75);
+  transition: border-color .25s, filter .25s;
+}
+.focus__c--tl { top: 0; left: 0; border-width: 2px 0 0 2px; }
+.focus__c--tr { top: 0; right: 0; border-width: 2px 2px 0 0; }
+.focus__c--bl { bottom: 0; left: 0; border-width: 0 0 2px 2px; }
+.focus__c--br { bottom: 0; right: 0; border-width: 0 2px 2px 0; }
+
+.focus__point {
+  position: absolute; left: 50%; top: 50%;
+  width: 6px; height: 6px; margin: -3px 0 0 -3px;
+  border-radius: 50%;
+  background: var(--c-gold-light);
+  opacity: 0;
+}
+
+/* Фокус «зловлено»: кути світяться, точка блимає */
+.focus.is-locked .focus__c { border-color: var(--c-gold); filter: drop-shadow(0 0 6px rgba(var(--rgb-gold), .8)); }
+.focus.is-locked .focus__point { animation: af-blink .6s steps(1) 2; }
+@keyframes af-blink { 0% { opacity: .9; } 50% { opacity: 0; } }
+
+/* ---------- Мобільні ---------- */
+@media (max-width: 720px) {
+  .vf { font-size: 10px; letter-spacing: .1em; }
+  .vf__grid, .vf__wb, .vf__meter { display: none; }
+  .vf__top, .vf__bottom { left: 36px; right: 36px; }
+  .vf__bottom { font-size: 11px; gap: 14px; }
+  .vf__corner { width: 22px; height: 22px; }
+}

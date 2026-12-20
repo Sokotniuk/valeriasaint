@@ -1,0 +1,94 @@
+/* ==========================================================
+   Хедер: прозорий над hero, стає світлим після скролу
+   (клас .is-scrolled ставить js/modules/header.js)
+   ========================================================== */
+.header {
+  position: fixed; inset: 0 0 auto 0; z-index: 100;
+  height: var(--header-h);
+  color: var(--c-on-dark);
+  transition: background .35s, box-shadow .35s, color .35s;
+}
+.header.is-scrolled {
+  background: rgba(var(--rgb-bg), .88);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 1px 0 var(--c-line), var(--sh-sm);
+  color: var(--c-ink);
+}
+.header__inner { height: 100%; display: flex; align-items: center; justify-content: space-between; }
+
+.logo {
+  font-family: var(--f-display);
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -.01em;
+}
+.logo span { font-style: italic; font-weight: 500; color: var(--c-gold); margin-left: 2px; }
+.header.is-scrolled .logo span { color: var(--c-accent); }
+
+.nav { display: flex; align-items: center; gap: 28px; }
+.nav__link {
+  position: relative;
+  font-size: 14px; font-weight: 500;
+  white-space: nowrap;
+  opacity: .85;
+  transition: opacity .2s;
+}
+.nav__link::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -4px;
+  height: 1px; background: currentColor;
+  transform: scaleX(0); transform-origin: right;
+  transition: transform .3s var(--ease);
+}
+.nav__link:hover { opacity: 1; }
+.nav__link--accent { opacity: 1; color: var(--c-gold-light); }
+.nav__link--accent::before { content: "✦ "; font-size: 11px; }
+.header.is-scrolled .nav__link--accent { color: var(--c-accent); }
+.nav__link:hover::after { transform: scaleX(1); transform-origin: left; }
+
+.header__tools { display: flex; align-items: center; gap: 10px; margin-left: 24px; }
+
+/* Перемикач мов UA | EN | SK (кнопки створює js/i18n) */
+.lang {
+  display: inline-flex;
+  padding: 3px;
+  border: 1px solid currentColor;
+  border-color: rgba(var(--rgb-gold-light), .35);
+  border-radius: var(--r-pill);
+}
+.header.is-scrolled .lang { border-color: var(--c-line); }
+.lang__btn {
+  padding: 4px 10px;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: none;
+  font-size: 12px; font-weight: 700; letter-spacing: .06em;
+  cursor: pointer;
+  opacity: .7;
+  transition: background .2s, color .2s, opacity .2s;
+}
+.lang__btn:hover { opacity: 1; }
+.lang__btn.is-active { opacity: 1; background: var(--c-gold); color: var(--c-dark); }
+
+.burger { display: none; background: none; border: 0; padding: 8px; cursor: pointer; }
+.burger span { display: block; width: 22px; height: 2px; margin: 5px 0; background: currentColor; transition: transform .3s, opacity .3s; }
+.burger[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.burger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.burger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+@media (max-width: 1120px) {
+  .burger { display: block; }
+  .nav {
+    position: fixed; inset: var(--header-h) 0 auto 0;
+    flex-direction: column; gap: 4px;
+    padding: 16px 24px 28px;
+    background: var(--c-bg);
+    color: var(--c-ink);
+    box-shadow: var(--sh-lg);
+    transform: translateY(-12px);
+    opacity: 0; pointer-events: none;
+    transition: opacity .25s, transform .25s var(--ease);
+  }
+  .nav.is-open { opacity: 1; transform: none; pointer-events: auto; }
+  .nav__link { padding: 10px 0; font-size: 16px; }
+  .nav__cta { margin-top: 10px; }
+}
