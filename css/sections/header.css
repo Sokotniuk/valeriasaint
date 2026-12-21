@@ -40,9 +40,6 @@
   transition: transform .3s var(--ease);
 }
 .nav__link:hover { opacity: 1; }
-.nav__link--accent { opacity: 1; color: var(--c-gold-light); }
-.nav__link--accent::before { content: "✦ "; font-size: 11px; }
-.header.is-scrolled .nav__link--accent { color: var(--c-accent); }
 .nav__link:hover::after { transform: scaleX(1); transform-origin: left; }
 
 .header__tools { display: flex; align-items: center; gap: 10px; margin-left: 24px; }

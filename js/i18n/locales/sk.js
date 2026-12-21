@@ -12,7 +12,6 @@ export default {
     portfolio: 'Portfólio',
     pricing: 'Cenník',
     process: 'Ako to funguje',
-    newyear: 'Nový rok',
     rules: 'Pravidlá',
     book: 'Rezervovať',
   },
@@ -35,26 +34,6 @@ export default {
     statDays: 'dní do hotových fotiek',
   },
 
-  newyear: {
-    eyebrow: 'Sezónna ponuka',
-    title: 'Novoročné <em>štúdio</em>',
-    lead: 'Útulná sviatočná scéna, kde je všetko pripravené na fotenie. Stačí prísť v dobrej nálade — o svetlo, pózy a atmosféru sa postarám ja.',
-    features: [
-      { t: 'Hotová výzdoba', d: 'Stromček, teplé svetielka, deky a sviatočné rekvizity — nič netreba nosiť so sebou.' },
-      { t: 'Pre každého', d: 'Individuálne, párové, rodinné aj detské fotenie. Deti sú nadšené.' },
-      { t: 'Krátke fotenia', d: 'Už od 15 minút: ľahko sa zmestí do predsviatočného zhonu.' },
-      { t: 'Fotky do sviatkov', d: 'Objednajte si expresnú úpravu a stihnete pohľadnice aj darčeky.' },
-    ],
-    tipsTitle: 'Ako sa pripraviť',
-    tips: [
-      'Jednofarebné oblečenie v teplých alebo pastelových tónoch — bez veľkých log',
-      'Pre rodiny — outfity v jednej farebnej palete, ale nie rovnaké',
-      'Pokojne si prineste vlastné drobnosti: hračku, hrnček, obľúbený sveter',
-    ],
-    note: 'Počet termínov je obmedzený — rezervujte si vopred.',
-    cta: 'Novoročné balíčky',
-    book: 'Rezervovať',
-  },
 
   portfolio: {
     eyebrow: 'Portfólio',
@@ -65,7 +44,6 @@ export default {
     next: 'Ďalšia',
     filters: {
       all: 'Všetky',
-      newyear: 'Novoročné',
       individual: 'Individuálne',
       love: 'Love Story',
       family: 'Family',
@@ -84,10 +62,14 @@ export default {
     selected: 'Vybraný balíček „{name}“',
   },
 
+  cities: {
+    kosice: 'Košice',
+    uzhhorod: 'Užhorod',
+  },
+
   categories: {
     individual: 'Individuálne',
     family: 'Rodinné & Love Story',
-    newyear: 'Novoročné štúdio',
   },
 
   packages: {
@@ -120,21 +102,6 @@ export default {
       name: 'Rodinné +',
       desc: 'Veľká rodina alebo dve lokality',
       features: ['Do 10 osôb', '80 upravených fotiek', '2 lokality', '10 retušovaných fotiek', 'Hotové do 14 dní'],
-    },
-    'ny-mini': {
-      name: 'Mini',
-      desc: 'Rýchle sviatočné fotenie',
-      features: ['1–2 osoby', '10 upravených fotiek', 'Kompletne vyzdobená scéna', 'Hotové do 7 dní'],
-    },
-    'ny-family': {
-      name: 'Rodinné',
-      desc: 'Pre páry a rodiny s deťmi',
-      features: ['Do 5 osôb', '20 upravených fotiek', 'Novoročné rekvizity', 'Hotové do 7 dní'],
-    },
-    'ny-premium': {
-      name: 'Premium',
-      desc: 'Dlhšie fotenie so zmenou outfitu',
-      features: ['Do 8 osôb', '30 upravených fotiek', 'Zmena outfitu', '3 fotky s detailnou retušou', 'Hotové do 5 dní'],
     },
   },
 
@@ -177,6 +144,23 @@ export default {
     eyebrow: 'Recenzie',
     title: 'Čo hovoria klienti',
     stars: '5 z 5',
+    starsOf: '{n} z 5',
+    leave: 'Napísať recenziu',
+    formTitle: 'Vaša recenzia',
+    formSub: 'Ďakujem, že ste si našli chvíľku! Recenzia sa na stránke zobrazí po kontrole.',
+    rating: 'Hodnotenie',
+    name: 'Vaše meno',
+    shoot: 'Aké to bolo fotenie',
+    text: 'Recenzia',
+    textPh: 'Ako prebehlo fotenie, čo sa vám páčilo…',
+    send: 'Odoslať recenziu',
+    thanks: 'Ďakujem za recenziu! Na stránke sa zobrazí po kontrole.',
+    thanksPublished: 'Ďakujem za recenziu! Už je na stránke.',
+    sendError: 'Recenziu sa nepodarilo odoslať. Skúste neskôr alebo mi napíšte na Instagram.',
+    errors: {
+      name: 'Zadajte meno',
+      text: 'Napíšte aspoň pár slov (min. 10 znakov)',
+    },
     items: [
       { name: 'Meno klienta', type: 'Typ fotenia', text: 'Tu bude recenzia klienta. Zatiaľ je to zástupný text, ktorý ukazuje, ako bude blok vyzerať.' },
       { name: 'Meno klienta', type: 'Typ fotenia', text: 'Tu bude recenzia klienta. Zatiaľ je to zástupný text, ktorý ukazuje, ako bude blok vyzerať.' },
@@ -185,6 +169,7 @@ export default {
   },
 
   booking: {
+    city: 'Mesto',
     eyebrow: 'Rezervácia',
     title: 'Vytvoriť objednávku',
     sub: 'Vyplňte formulár — cena sa vypočíta automaticky.',
@@ -223,6 +208,9 @@ export default {
     errors: {
       name: 'Zadajte meno',
       phone: 'Skontrolujte telefónne číslo',
+      phoneShort: 'Číslo je pre vybranú krajinu príliš krátke',
+      phoneLong: 'Číslo je pre vybranú krajinu príliš dlhé',
+      phoneCountry: 'Vyberte krajinu zo zoznamu',
       date: 'Vyberte dátum',
       time: 'Vyberte čas',
       slotTaken: 'Tento čas práve niekto obsadil — vyberte si, prosím, iný.',
@@ -243,6 +231,7 @@ export default {
   },
 
   order: {
+    city: 'Mesto',
     title: 'Objednávka fotenia',
     date: 'Dátum',
     location: 'Lokalita',
@@ -254,6 +243,7 @@ export default {
   },
 
   email: {
+    city: 'Mesto',
     subject: 'Nová objednávka {id} · {package}, {date}',
     number: 'Číslo objednávky',
     shoot: 'Fotenie',
@@ -268,6 +258,11 @@ export default {
     messenger: 'Preferovaný kontakt',
     comment: 'Priania',
     siteLang: 'Jazyk stránky klienta',
+  },
+
+  contacts: {
+    label: 'Kontakty',
+    call: 'Zavolať',
   },
 
   footer: { rights: 'Všetky práva vyhradené.' },

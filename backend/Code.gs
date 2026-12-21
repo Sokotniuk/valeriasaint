@@ -5,10 +5,13 @@
  *   «Тиждень»  — звичайний графік: години роботи для кожного дня тижня
  *   «Винятки»  — конкретні дати: вихідний, інші години або додатковий робочий день
  *   «Заявки»   — усі бронювання з сайту (і ручні — щоб зайняти час)
+ *   «Відгуки»  — відгуки з сайту; на сайті видно лише ті, де статус «Опубліковано»
  *
  * Сайт:
  *   GET  ?action=availability  → робочі вікна + зайнятий час на найближчі дні
+ *   GET  ?action=reviews        → 3 останні опубліковані відгуки
  *   POST (JSON заявки)          → перевірка, що час вільний, запис у «Заявки», лист на пошту
+ *   POST { type: 'review', … }  → запис у «Відгуки» зі статусом «На перевірці», лист на пошту
  *
  * Інструкція з встановлення — backend/SETUP.md
  */
@@ -20,21 +23,26 @@ const SETTINGS = {
   MIN_DAYS_AHEAD: 2,   // найближча дата для запису: сьогодні + N днів
   BUFFER_MIN: 30,      // перерва між зйомками (дорога, підготовка)
   MIN_DURATION: 15,
+  REVIEWS_SHOWN: 3,              // скільки останніх відгуків показувати на сайті
+  REVIEWS_AUTO_PUBLISH: false,   // true — відгук з'являється одразу, без перевірки
 };
 
-const SHEETS = { WEEK: 'Тиждень', EXCEPTIONS: 'Винятки', BOOKINGS: 'Заявки' };
+const SHEETS = { WEEK: 'Тиждень', EXCEPTIONS: 'Винятки', BOOKINGS: 'Заявки', REVIEWS: 'Відгуки' };
 const WEEKDAYS = ['Понеділок', 'Вівторок', 'Середа', 'Четвер', "П'ятниця", 'Субота', 'Неділя'];
 const STATUS = { NEW: 'Нова', CONFIRMED: 'Підтверджена', CANCELLED: 'Скасована' };
 const BOOKING_HEADERS = [
   'Створено', 'Номер', 'Статус', 'Дата', 'Час', 'Тривалість, хв',
-  'Зйомка', 'Пакет', 'Додатково', 'Сума', "Ім'я", 'Телефон', "Зв'язок", 'Побажання', 'Мова сайту',
+  'Зйомка', 'Пакет', 'Додатково', 'Сума', "Ім'я", 'Телефон', "Зв'язок", 'Побажання', 'Мова сайту', 'Місто',
 ];
+const REVIEW_STATUS = { PENDING: 'На перевірці', PUBLISHED: 'Опубліковано', HIDDEN: 'Приховано' };
+const REVIEW_HEADERS = ['Створено', 'Статус', "Ім'я", 'Оцінка', 'Зйомка', 'Відгук', 'Мова сайту'];
 
 /* ======================== HTTP ======================== */
 
 function doGet(e) {
   const action = (e && e.parameter && e.parameter.action) || 'availability';
   if (action === 'availability') return json_(getAvailability_());
+  if (action === 'reviews') return json_({ reviews: getReviews_() });
   return json_({ ok: false, error: 'unknown_action' });
 }
 
@@ -45,6 +53,8 @@ function doPost(e) {
   } catch (err) {
     return json_({ ok: false, error: 'bad_request' });
   }
+
+  if (data && data.type === 'review') return json_(addReview_(data));
 
   const problem = validate_(data);
   if (problem) return json_({ ok: false, error: problem });
@@ -172,11 +182,22 @@ function isFree_(day, time, duration) {
 
 function appendBooking_(d) {
   const sh = sheet_(SpreadsheetApp.getActive(), SHEETS.BOOKINGS);
+  ensureHeaders_(sh, BOOKING_HEADERS); // таблиці, створені раніше, отримають нову колонку «Місто»
   sh.appendRow([
     new Date(), d.id || '', STATUS.NEW, d.date, d.time, Number(d.durationMin),
-    d.categoryName || '', d.packageName || '', d.extras || '', d.totalText || '',
-    d.name, d.phone, d.messenger || '', d.comment || '', d.lang || '',
+    text_(d.categoryName), text_(d.packageName), text_(d.extras), text_(d.totalText),
+    text_(d.name), text_(d.phone), text_(d.messenger), text_(d.comment), text_(d.lang), text_(d.city),
   ]);
+}
+
+/**
+ * Текст від клієнта записуємо як текст, а не як формулу:
+ * «+421 900 …» таблиця інакше сприймає як формулу і показує #ERROR!.
+ * Заодно захист від «формул» у полях форми (=, +, -, @ на початку).
+ */
+function text_(v) {
+  const s = v == null ? '' : String(v);
+  return /^[=+\-@]/.test(s) ? "'" + s : s;
 }
 
 function sendEmail_(d) {
@@ -192,6 +213,95 @@ function sendEmail_(d) {
     htmlBody:
       '<table style="font-family:Arial,sans-serif;font-size:14px;border-collapse:collapse">' + rows + '</table>' +
       '<p style="font-family:Arial,sans-serif;font-size:13px">Усі заявки: <a href="' + link + '">Google-таблиця</a></p>',
+  });
+}
+
+/* ======================== Відгуки ======================== */
+
+/** Останні опубліковані відгуки — лише ім'я, оцінка, зйомка, текст і дата (без телефонів тощо) */
+function getReviews_() {
+  const sh = reviewsSheet_();
+  if (sh.getLastRow() < 2) return [];
+  return sh.getRange(2, 1, sh.getLastRow() - 1, REVIEW_HEADERS.length).getValues()
+    .filter(function (r) { return String(r[1]).trim() === REVIEW_STATUS.PUBLISHED && String(r[5]).trim(); })
+    .sort(function (a, b) { return new Date(b[0]) - new Date(a[0]); })
+    .slice(0, SETTINGS.REVIEWS_SHOWN)
+    .map(function (r) {
+      return {
+        name: String(r[2]).replace(/^'/, ''),
+        rating: Math.min(5, Math.max(1, Number(r[3]) || 5)),
+        shoot: String(r[4]).replace(/^'/, ''),
+        text: String(r[5]).replace(/^'/, ''),
+        date: r[0] instanceof Date ? Utilities.formatDate(r[0], SETTINGS.TIMEZONE, 'yyyy-MM-dd') : '',
+      };
+    });
+}
+
+function addReview_(d) {
+  // «пастка» для ботів: приховане поле, яке людина не заповнює
+  if (d.website) return { ok: true };
+  const name = String(d.name || '').trim();
+  const text = String(d.text || '').trim();
+  const rating = Math.round(Number(d.rating));
+  if (name.length < 2 || name.length > 60) return { ok: false, error: 'bad_name' };
+  if (text.length < 10 || text.length > 1500) return { ok: false, error: 'bad_text' };
+  if (!(rating >= 1 && rating <= 5)) return { ok: false, error: 'bad_rating' };
+
+  const status = SETTINGS.REVIEWS_AUTO_PUBLISH ? REVIEW_STATUS.PUBLISHED : REVIEW_STATUS.PENDING;
+  const lock = LockService.getScriptLock();
+  lock.waitLock(15000);
+  try {
+    reviewsSheet_().appendRow([new Date(), status, text_(name), rating, text_(String(d.shoot || '').slice(0, 60)), text_(text), text_(d.lang)]);
+  } finally {
+    lock.releaseLock();
+  }
+
+  try {
+    const link = SpreadsheetApp.getActive().getUrl();
+    MailApp.sendEmail({
+      to: SETTINGS.OWNER_EMAIL,
+      subject: 'Новий відгук на сайті · ' + '★'.repeat(rating) + ' · ' + name,
+      name: 'ValeriaSaint — сайт',
+      htmlBody:
+        '<p style="font-family:Arial,sans-serif;font-size:14px"><b>' + esc_(name) + '</b> · ' + '★'.repeat(rating) +
+        (d.shoot ? ' · ' + esc_(d.shoot) : '') + '</p>' +
+        '<p style="font-family:Arial,sans-serif;font-size:14px;white-space:pre-wrap">' + esc_(text) + '</p>' +
+        '<p style="font-family:Arial,sans-serif;font-size:13px">' +
+        (status === REVIEW_STATUS.PENDING
+          ? 'Щоб відгук з\'явився на сайті, поставте статус «' + REVIEW_STATUS.PUBLISHED + '» на аркуші «' + SHEETS.REVIEWS + '»: '
+          : 'Відгук уже на сайті. Приховати — статус «' + REVIEW_STATUS.HIDDEN + '»: ') +
+        '<a href="' + link + '">Google-таблиця</a></p>',
+    });
+  } catch (err) {
+    console.error('Email failed', err);
+  }
+  return { ok: true, status: status === REVIEW_STATUS.PUBLISHED ? 'published' : 'pending' };
+}
+
+/** Аркуш «Відгуки» створюється сам при першому відгуку — setup повторно запускати не треба */
+function reviewsSheet_() {
+  const ss = SpreadsheetApp.getActive();
+  let sh = ss.getSheetByName(SHEETS.REVIEWS);
+  if (sh) return sh;
+  sh = ss.insertSheet(SHEETS.REVIEWS);
+  sh.getRange(1, 1, 1, REVIEW_HEADERS.length).setValues([REVIEW_HEADERS])
+    .setFontWeight('bold').setBackground('#f3e3de');
+  sh.setFrozenRows(1);
+  sh.getRange('B2:B').setDataValidation(
+    SpreadsheetApp.newDataValidation()
+      .requireValueInList([REVIEW_STATUS.PENDING, REVIEW_STATUS.PUBLISHED, REVIEW_STATUS.HIDDEN], true).build(),
+  );
+  sh.setColumnWidth(6, 420);
+  sh.getRange('F:F').setWrap(true);
+  return sh;
+}
+
+/** Дописати відсутні заголовки в кінець першого рядка (для таблиць, створених старішою версією) */
+function ensureHeaders_(sh, headers) {
+  const lastCol = Math.max(sh.getLastColumn(), 1);
+  const current = sh.getRange(1, 1, 1, lastCol).getValues()[0];
+  headers.forEach(function (h, i) {
+    if (current[i] !== h && i >= current.filter(String).length) sh.getRange(1, i + 1).setValue(h).setFontWeight('bold').setBackground('#f3e3de');
   });
 }
 
@@ -226,6 +336,8 @@ function setup() {
   book.getRange('C2:C').setDataValidation(
     SpreadsheetApp.newDataValidation().requireValueInList([STATUS.NEW, STATUS.CONFIRMED, STATUS.CANCELLED], true).build(),
   );
+
+  reviewsSheet_();
 
   [week, exc, book].forEach(function (sh) {
     sh.setFrozenRows(1);

@@ -1,0 +1,110 @@
+/* ==========================================================
+   Декоративні ефекти «у стилі фото» для всього сайту:
+   плівкове зерно, прогрес прокрутки, нумерація розділів як кадрів,
+   рамка фокусу на фото портфоліо, переливна рамка популярного пакета,
+   відблиск на золотих кнопках. Логіка — js/modules/effects.js
+   ========================================================== */
+
+/* ---------- Плівкове зерно поверх усього ---------- */
+body::after {
+  content: "";
+  position: fixed; inset: -50%;
+  z-index: 300;
+  pointer-events: none;
+  opacity: .05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 1.2s steps(6) infinite;
+}
+@keyframes grain {
+  0%   { transform: translate(0, 0); }
+  20%  { transform: translate(-3%, 2%); }
+  40%  { transform: translate(2%, -4%); }
+  60%  { transform: translate(-4%, -1%); }
+  80%  { transform: translate(3%, 3%); }
+  100% { transform: translate(0, 0); }
+}
+
+/* ---------- Прогрес прокрутки — тонка лінія під шапкою ---------- */
+.header::after {
+  content: "";
+  position: absolute; left: 0; bottom: 0;
+  height: 2px; width: 100%;
+  transform: scaleX(var(--scroll, 0));
+  transform-origin: left;
+  background: linear-gradient(90deg, var(--c-accent), var(--c-gold), var(--c-gold-light));
+  opacity: 0;
+  transition: opacity .3s;
+}
+.header.is-scrolled::after { opacity: 1; }
+
+/* ---------- Розділи пронумеровані, як кадри плівки: «03 | ПРАЙС» ---------- */
+main { counter-reset: frame; }
+.section .eyebrow { display: inline-flex; align-items: center; gap: 12px; }
+.section .eyebrow::before {
+  counter-increment: frame;
+  content: counter(frame, decimal-leading-zero);
+  font-family: var(--f-display);
+  font-size: 15px; font-style: italic; letter-spacing: 0;
+  color: var(--c-gold-dark);
+  padding-right: 12px;
+  border-right: 1px solid rgba(var(--rgb-accent), .35);
+}
+
+/* ---------- Портфоліо: рамка автофокусу при наведенні ---------- */
+.gallery__item::before {
+  --vf: rgba(255, 250, 249, .95);
+  content: "";
+  position: absolute; inset: 16px; z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--vf), var(--vf)) left top / 24px 2px,
+    linear-gradient(var(--vf), var(--vf)) left top / 2px 24px,
+    linear-gradient(var(--vf), var(--vf)) right top / 24px 2px,
+    linear-gradient(var(--vf), var(--vf)) right top / 2px 24px,
+    linear-gradient(var(--vf), var(--vf)) left bottom / 24px 2px,
+    linear-gradient(var(--vf), var(--vf)) left bottom / 2px 24px,
+    linear-gradient(var(--vf), var(--vf)) right bottom / 24px 2px,
+    linear-gradient(var(--vf), var(--vf)) right bottom / 2px 24px,
+    radial-gradient(circle, var(--vf) 0 3px, transparent 3.5px) center / 12px 12px;
+  background-repeat: no-repeat;
+  filter: drop-shadow(0 0 4px rgba(0, 0, 0, .35));
+  opacity: 0;
+  transform: scale(1.12);
+  transition: opacity .3s, transform .45s cubic-bezier(.3, 1.6, .5, 1);
+}
+.gallery__item:hover::before { opacity: 1; transform: scale(1); }
+
+/* ---------- Популярний пакет: рамка, що переливається ---------- */
+@property --spin { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.price-card--featured::before {
+  content: "";
+  position: absolute; inset: -1px;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(from var(--spin), transparent 0 60%, var(--c-gold-light) 75%, var(--c-accent) 85%, transparent 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+  pointer-events: none;
+  animation: spin 5s linear infinite;
+}
+@keyframes spin { to { --spin: 360deg; } }
+
+/* ---------- Відблиск на золотих кнопках ---------- */
+.btn--gold { position: relative; overflow: hidden; isolation: isolate; }
+.btn--gold::after {
+  content: "";
+  position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, .55) 50%, transparent 70%);
+  transform: translateX(-120%);
+}
+.btn--gold:hover::after { transform: translateX(120%); transition: transform .8s var(--ease); }
+
+/* ---------- Дрібниці ---------- */
+.hero { cursor: crosshair; }   /* клік у hero = «знімок» */
+::selection { background: rgba(var(--rgb-accent), .25); color: inherit; }
+html { scrollbar-color: var(--c-gold) var(--c-bg); }
+
+@media (prefers-reduced-motion: reduce) {
+  body::after, .price-card--featured::before { animation: none; }
+}

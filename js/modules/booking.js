@@ -6,7 +6,7 @@
  *  - відправка через services/orders.js; якщо час щойно зайняли — оновлюємо розклад і просимо обрати інший.
  */
 import { $, $$, el, on, toast } from '../utils/dom.js';
-import { money, humanDate, addDays } from '../utils/format.js';
+import { money, humanDate, addDays, priceOf, currencyFor } from '../utils/format.js';
 import { t } from '../i18n/index.js';
 import { CONFIG } from '../config.js';
 import { CATEGORIES, ADDONS, findPackage } from '../data/services.js';
@@ -14,6 +14,8 @@ import { getAvailability } from '../services/api.js';
 import { freeSlots } from '../services/availability.js';
 import { submitOrder, getOrders, orderToText, orderTitle, BookingError } from '../services/orders.js';
 import { createCalendar } from './calendar.js';
+import { createPhoneField } from './phone.js';
+import { CITIES, getCity, setCity } from '../services/city.js';
 
 const { booking: B } = CONFIG;
 const EXTRA_HOUR_ADDON = 'extra-hour';
@@ -30,6 +32,10 @@ export function initBooking() {
   const note = $('[data-schedule-note]', form);
   const submitBtn = $('[data-submit]', form);
   const { date: dateInput, time: timeInput } = form.elements;
+
+  // Телефон: вибір країни + перевірка за правилами країни (js/modules/phone.js)
+  let phone = null;
+  createPhoneField(form.elements.phone).then((field) => { phone = field; });
 
   /* ---------- Розклад ---------- */
   const schedule = { status: 'loading', days: {}, bufferMin: 30, loadedAt: 0 };
@@ -113,6 +119,15 @@ export function initBooking() {
   }
 
   /* ---------- Поля, що залежать від мови (зберігаємо вибір при перемальовуванні) ---------- */
+  function fillCities() {
+    $('[data-city-radios]', form).replaceChildren(...CITIES.map((id) => el('label', {},
+      el('input', {
+        type: 'radio', name: 'city', value: id, checked: id === getCity(),
+        onchange: () => setCity(id),
+      }),
+      el('span', {}, t(`cities.${id}`)))));
+  }
+
   function fillCategories() {
     const selected = catSelect.value || CATEGORIES[0].id;
     catSelect.replaceChildren(...CATEGORIES.map((c) => el('option', { value: c.id }, t(`categories.${c.id}`))));
@@ -122,7 +137,7 @@ export function initBooking() {
   function fillPackages(selectedId) {
     const cat = CATEGORIES.find((c) => c.id === catSelect.value);
     pkgSelect.replaceChildren(
-      ...cat.packages.map((p) => el('option', { value: p.id }, `${t(`packages.${p.id}.name`)} — ${money(p.price)}`)),
+      ...cat.packages.map((p) => el('option', { value: p.id }, `${t(`packages.${p.id}.name`)} — ${money(priceOf(p))}`)),
     );
     const fallback = cat.packages.find((p) => p.featured) ?? cat.packages[0];
     pkgSelect.value = cat.packages.some((p) => p.id === selectedId) ? selectedId : fallback.id;
@@ -133,7 +148,7 @@ export function initBooking() {
     addonsRoot.replaceChildren(
       ...ADDONS.map((a) => el('label', { class: 'check' },
         el('input', { type: 'checkbox', name: 'addons', value: a.id, checked: checked.has(a.id) }),
-        el('span', {}, t(`addons.${a.id}`), el('small', {}, `+${money(a.price)}`)))),
+        el('span', {}, t(`addons.${a.id}`), el('small', {}, `+${money(priceOf(a))}`)))),
     );
   }
 
@@ -141,20 +156,24 @@ export function initBooking() {
   function collect() {
     const { category, pkg } = findPackage(pkgSelect.value);
     const addonIds = $$('input[name="addons"]:checked', form).map((i) => i.value);
-    const addonsSum = addonIds.reduce((sum, id) => sum + ADDONS.find((a) => a.id === id).price, 0);
+    const currency = currencyFor();
+    const city = getCity();
+    const addonsSum = addonIds.reduce((sum, id) => sum + priceOf(ADDONS.find((a) => a.id === id), currency, city), 0);
     const fd = new FormData(form);
     return {
       categoryId: category.id,
       packageId: pkg.id,
-      packagePrice: pkg.price,
+      currency,
+      city,
+      packagePrice: priceOf(pkg, currency, city),
       addonIds,
-      total: pkg.price + addonsSum,
+      total: priceOf(pkg, currency, city) + addonsSum,
       durationMin: durationMin(),
       date: fd.get('date'),
       time: fd.get('time'),
       location: fd.get('location').trim(),
       name: fd.get('name').trim(),
-      phone: fd.get('phone').trim(),
+      phone: phone ? phone.value() : fd.get('phone').trim(),
       messenger: fd.get('messenger'),
       comment: fd.get('comment').trim(),
     };
@@ -165,9 +184,10 @@ export function initBooking() {
     const when = o.date ? `${humanDate(o.date)}${o.time ? `, ${o.time}` : ''}` : '—';
     const rows = [
       [t('booking.summaryShoot'), t(`categories.${o.categoryId}`)],
+      [t('booking.city'), t(`cities.${o.city}`)],
       [t('booking.summaryPackage'), `${t(`packages.${o.packageId}.name`)} · ${money(o.packagePrice)}`],
       [t('booking.summaryDate'), when],
-      ...o.addonIds.map((id) => [t(`addons.${id}`), `+${money(ADDONS.find((a) => a.id === id).price)}`]),
+      ...o.addonIds.map((id) => [t(`addons.${id}`), `+${money(priceOf(ADDONS.find((a) => a.id === id)))}`]),
     ];
     $('[data-summary-list]').replaceChildren(...rows.flatMap(([k, v]) => [el('dt', {}, k), el('dd', {}, v)]));
     $('[data-summary-total]').textContent = money(o.total);
@@ -184,10 +204,12 @@ export function initBooking() {
   const clearError = (input) => setError(input, '');
 
   function validate() {
-    const { name, phone, agree } = form.elements;
+    const { name, agree } = form.elements;
+    const phoneInput = form.elements.phone;
     let ok = true;
     ok = setError(name, name.value.trim().length < 2 ? t('booking.errors.name') : '') && ok;
-    ok = setError(phone, phone.value.replace(/\D/g, '').length < 9 ? t('booking.errors.phone') : '') && ok;
+    const phoneError = phone ? phone.validate() : (phoneInput.value.replace(/\D/g, '').length < 9 ? t('booking.errors.phone') : '');
+    ok = setError(phoneInput, phoneError) && ok;
     ok = setError(dateInput, dateInput.value ? '' : t('booking.errors.date')) && ok;
     ok = setError(timeInput, !dateInput.value || timeInput.value ? '' : t('booking.errors.time')) && ok;
     $('[data-agree-error]', form).textContent = agree.checked ? '' : t('booking.errors.agree');
@@ -253,9 +275,20 @@ export function initBooking() {
     toast(t('pricing.selected', { name: t(`packages.${packageId}.name`) }));
   });
 
+  // Місто змінилось (тут або в прайсі) — інші ціни
+  on('city:change', () => {
+    const pkg = pkgSelect.value;
+    fillCities();
+    fillPackages(pkg);
+    fillAddons();
+    renderSummary();
+  });
+
   // Зміна мови: перекласти опції, календар, підсумок, список заявок і вже показані помилки
   on('lang:change', () => {
+    phone?.relocalize();
     const pkg = pkgSelect.value;
+    fillCities();
     fillCategories();
     fillPackages(pkg);
     fillAddons();
@@ -281,6 +314,7 @@ export function initBooking() {
       const order = await submitOrder(collect());
       openModal(order);
       form.reset();
+      phone?.reset();
       dateInput.value = '';
       timeInput.value = '';
       calendar.setSelected(null);
@@ -304,6 +338,7 @@ export function initBooking() {
     }
   });
 
+  fillCities();
   fillCategories();
   fillPackages();
   fillAddons();

@@ -3,18 +3,19 @@
  * Кнопка «Обрати пакет» шле подію 'package:select' — її ловить booking.js.
  */
 import { $, el, emit, on } from '../utils/dom.js';
-import { money, moneyParts, duration } from '../utils/format.js';
+import { money, moneyParts, duration, priceOf, hasCityPrices } from '../utils/format.js';
+import { CITIES, getCity, setCity } from '../services/city.js';
 import { t } from '../i18n/index.js';
 import { CATEGORIES, ADDONS } from '../data/services.js';
 
 function priceCard(pkg) {
   const text = t(`packages.${pkg.id}`);
-  const { amount, currency } = moneyParts(pkg.price);
+  const { amount, currency, currencyFirst } = moneyParts(priceOf(pkg));
   return el('article', { class: `price-card${pkg.featured ? ' price-card--featured' : ''}` },
     pkg.featured && el('span', { class: 'price-card__badge' }, t('pricing.popular')),
     el('h3', { class: 'price-card__name' }, text.name),
     el('p', { class: 'price-card__desc' }, text.desc),
-    el('div', { class: 'price-card__price' },
+    el('div', { class: `price-card__price${currencyFirst ? ' is-prefix' : ''}` },
       el('strong', {}, amount),
       el('span', {}, currency)),
     el('div', { class: 'price-card__meta' },
@@ -60,19 +61,27 @@ export function initPricing() {
 
   function renderAddons() {
     addonsList.replaceChildren(
-      ...ADDONS.map((a) => el('li', {}, el('span', {}, t(`addons.${a.id}`)), el('strong', {}, `+${money(a.price)}`))),
+      ...ADDONS.map((a) => el('li', {}, el('span', {}, t(`addons.${a.id}`)), el('strong', {}, `+${money(priceOf(a))}`))),
     );
   }
 
-  const renderAll = () => { renderTabs(); renderGrid(); renderAddons(); };
+  // Перемикач міст — лише якщо хоч одна ціна залежить від міста
+  const citiesRoot = $('[data-pricing-cities]');
+  const allItems = [...CATEGORIES.flatMap((c) => c.packages), ...ADDONS];
+  function renderCities() {
+    citiesRoot.hidden = !hasCityPrices(allItems);
+    if (citiesRoot.hidden) return;
+    citiesRoot.replaceChildren(...CITIES.map((id) => el('button', {
+      type: 'button',
+      role: 'tab',
+      class: `tab${id === getCity() ? ' is-active' : ''}`,
+      'aria-selected': String(id === getCity()),
+      onclick: () => setCity(id),
+    }, t(`cities.${id}`))));
+  }
+
+  const renderAll = () => { renderCities(); renderTabs(); renderGrid(); renderAddons(); };
   renderAll();
   on('lang:change', renderAll);
-
-  // Відкрити потрібну вкладку ззовні (напр., кнопка в блоці «Новорічна студія»)
-  on('pricing:show', ({ categoryId }) => {
-    if (!CATEGORIES.some((c) => c.id === categoryId)) return;
-    current = categoryId;
-    renderTabs();
-    renderGrid();
-  });
+  on('city:change', renderAll);
 }

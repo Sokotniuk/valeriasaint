@@ -21,12 +21,13 @@
   <link rel="stylesheet" href="css/sections/hero.css" />
   <link rel="stylesheet" href="css/sections/viewfinder.css" />
   <link rel="stylesheet" href="css/sections/about.css" />
-  <link rel="stylesheet" href="css/sections/newyear.css" />
   <link rel="stylesheet" href="css/sections/portfolio.css" />
   <link rel="stylesheet" href="css/sections/pricing.css" />
   <link rel="stylesheet" href="css/sections/rules.css" />
   <link rel="stylesheet" href="css/sections/booking.css" />
   <link rel="stylesheet" href="css/sections/misc.css" />
+  <link rel="stylesheet" href="css/sections/winter.css" />
+  <link rel="stylesheet" href="css/effects.css" />
 
   <script type="module" src="js/main.js"></script>
 </head>
@@ -39,7 +40,6 @@
 
       <nav class="nav" data-nav>
         <a href="#about" class="nav__link" data-i18n="nav.about"></a>
-        <a href="#newyear" class="nav__link nav__link--accent" data-i18n="nav.newyear"></a>
         <a href="#portfolio" class="nav__link" data-i18n="nav.portfolio"></a>
         <a href="#pricing" class="nav__link" data-i18n="nav.pricing"></a>
         <a href="#process" class="nav__link" data-i18n="nav.process"></a>
@@ -58,7 +58,7 @@
 
   <main id="top">
 
-    <!-- ============ HERO (анімація пелюсток тільки тут) ============ -->
+    <!-- ============ HERO: видошукач камери ============ -->
     <section class="hero" data-hero>
       <!-- Видошукач камери: рамка, сітка третин, параметри зйомки (js/modules/viewfinder.js) -->
       <div class="vf" data-viewfinder aria-hidden="true">
@@ -133,33 +133,6 @@
       </div>
     </section>
 
-    <!-- ============ NEW YEAR STUDIO (сезонний блок) ============ -->
-    <section class="newyear" id="newyear">
-      <div class="garland" data-garland aria-hidden="true"></div>
-      <div class="container newyear__grid">
-        <div class="newyear__text reveal">
-          <p class="eyebrow eyebrow--gold" data-i18n="newyear.eyebrow"></p>
-          <h2 class="section-title" data-i18n-html="newyear.title"></h2>
-          <p class="newyear__lead" data-i18n="newyear.lead"></p>
-
-          <ul class="newyear__features" data-newyear-features></ul>
-
-          <div class="newyear__actions">
-            <button type="button" class="btn btn--gold" data-newyear-cta data-i18n="newyear.cta"></button>
-            <a href="#booking" class="btn btn--ghost-light" data-newyear-book data-i18n="newyear.book"></a>
-          </div>
-          <p class="newyear__note" data-i18n="newyear.note"></p>
-        </div>
-
-        <div class="newyear__side reveal">
-          <div class="newyear__photo" data-newyear-photo></div>
-          <div class="newyear__tips card">
-            <h3 data-i18n="newyear.tipsTitle"></h3>
-            <ul data-newyear-tips></ul>
-          </div>
-        </div>
-      </div>
-    </section>
 
     <!-- ============ PORTFOLIO ============ -->
     <section class="section portfolio" id="portfolio">
@@ -183,6 +156,8 @@
           <p class="section-sub" data-i18n="pricing.sub"></p>
         </div>
 
+        <!-- з'являється, лише якщо ціни в містах різні (js/data/services.js) -->
+        <div class="tabs tabs--city reveal" role="tablist" data-pricing-cities hidden></div>
         <div class="tabs reveal" role="tablist" data-pricing-tabs></div>
         <div class="price-grid" data-pricing-grid></div>
 
@@ -231,7 +206,11 @@
           <p class="eyebrow" data-i18n="reviews.eyebrow"></p>
           <h2 class="section-title" data-i18n="reviews.title"></h2>
         </div>
+        <!-- 3 останні опубліковані відгуки з Google-таблиці (js/modules/reviews.js) -->
         <div class="reviews__grid" data-reviews></div>
+        <div class="reviews__actions reveal">
+          <button type="button" class="btn btn--outline" data-review-open data-i18n="reviews.leave"></button>
+        </div>
       </div>
     </section>
 
@@ -248,6 +227,11 @@
           <form class="card form" data-booking-form novalidate>
             <fieldset class="form__group">
               <legend data-i18n="booking.legendShoot"></legend>
+              <!-- Місто зйомки: від нього залежать ціни (js/services/city.js) -->
+              <div class="field">
+                <span class="field__label" data-i18n="booking.city"></span>
+                <div class="segmented segmented--city" data-city-radios></div>
+              </div>
               <div class="form__row">
                 <label class="field">
                   <span class="field__label" data-i18n="booking.category"></span>
@@ -293,11 +277,12 @@
                   <input type="text" name="name" required autocomplete="name" />
                   <span class="field__error"></span>
                 </label>
-                <label class="field">
-                  <span class="field__label" data-i18n="booking.phone"></span>
-                  <input type="tel" name="phone" required autocomplete="tel" placeholder="+421 / +380" />
+                <div class="field">
+                  <label class="field__label" for="booking-phone" data-i18n="booking.phone"></label>
+                  <!-- країна + номер: js/modules/phone.js -->
+                  <input type="tel" id="booking-phone" name="phone" required autocomplete="tel" placeholder="+421 / +380" />
                   <span class="field__error"></span>
-                </label>
+                </div>
               </div>
               <div class="field">
                 <span class="field__label" data-i18n="booking.messenger"></span>
@@ -343,7 +328,10 @@
   <footer class="footer">
     <div class="container footer__inner">
       <a href="#top" class="logo logo--light" data-brand-short>Valeria<span>Saint</span></a>
-      <a class="insta-link" data-instagram target="_blank" rel="noopener"></a>
+      <div class="footer__contacts">
+        <a class="insta-link" data-instagram target="_blank" rel="noopener"></a>
+        <a class="insta-link" data-phone></a>
+      </div>
       <p class="footer__copy">© <span data-year></span> <span data-brand-plain>ValeriaSaint</span>. <span data-i18n="footer.rights"></span></p>
     </div>
   </footer>
@@ -360,6 +348,43 @@
   </div>
 
   <!-- ============ ORDER SUCCESS MODAL ============ -->
+  <!-- Закріплені контакти в кутку екрана (js/modules/content.js) -->
+  <nav class="contact-dock" data-contact-dock data-i18n-aria="contacts.label"></nav>
+
+  <!-- Форма відгуку -->
+  <div class="modal" data-review-modal hidden>
+    <form class="modal__card card review-form" data-review-form novalidate>
+      <h3 data-i18n="reviews.formTitle"></h3>
+      <p class="modal__text" data-i18n="reviews.formSub"></p>
+
+      <fieldset class="stars-input" data-stars>
+        <legend class="field__label" data-i18n="reviews.rating"></legend>
+      </fieldset>
+
+      <label class="field">
+        <span class="field__label" data-i18n="reviews.name"></span>
+        <input type="text" name="name" maxlength="60" autocomplete="given-name" required />
+        <span class="field__error"></span>
+      </label>
+      <label class="field">
+        <span class="field__label"><span data-i18n="reviews.shoot"></span> <small data-i18n="booking.optional"></small></span>
+        <select name="shoot" data-review-shoot></select>
+      </label>
+      <label class="field">
+        <span class="field__label" data-i18n="reviews.text"></span>
+        <textarea name="text" rows="4" maxlength="1500" required data-i18n-placeholder="reviews.textPh"></textarea>
+        <span class="field__error"></span>
+      </label>
+      <!-- пастка для ботів: людина цього поля не бачить -->
+      <input type="text" name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true" />
+
+      <div class="modal__actions">
+        <button type="submit" class="btn btn--primary" data-review-submit data-i18n="reviews.send"></button>
+      </div>
+      <button type="button" class="modal__close" data-review-close data-i18n="modal.close"></button>
+    </form>
+  </div>
+
   <div class="modal" data-modal hidden>
     <div class="modal__card card">
       <div class="modal__icon">✓</div>

@@ -15,8 +15,8 @@ css/
     header.css             — хедер і мобільне меню
     hero.css               — перший екран, золотий заголовок
     viewfinder.css         — видошукач і рамка автофокусу в hero
+    winter.css             — зимовий декор: гірлянда, сніг, ялинкові кульки
     about.css              — «Про мене»
-    newyear.css            — сезонний блок «Новорічна студія», гірлянда
     portfolio.css          — сітка робіт і лайтбокс
     pricing.css            — картки пакетів, доп. опції
     rules.css              — правила співпраці
@@ -35,7 +35,10 @@ js/
     portfolio.js           — список робіт і категорії фільтрів
   modules/                 — UI-логіка, кожен модуль відповідає за свою секцію
     viewfinder.js          — видошукач камери в hero (фокус, параметри, спалах)
-    newyear.js             — блок «Новорічна студія» (після сезону — видалити секцію #newyear)
+    winter.js              — зимовий декор (вимкнути: winter: false у config.js)
+    effects.js             — прогрес прокрутки (стилі ефектів — css/effects.css)
+    reviews.js             — 3 останні відгуки з таблиці + форма «Залишити відгук»
+    phone.js               — поле телефону з вибором країни (intl-tel-input)
     header.js              — хедер при скролі, бургер-меню
     portfolio.js           — фільтри + лайтбокс
     pricing.js             — таби і картки прайсу
@@ -46,6 +49,7 @@ js/
   services/
     orders.js              — створення заявки, «Мої заявки» (localStorage)
     api.js                 — зв'язок з бекендом (розклад, бронювання) + демо-режим
+    city.js                — обране місто (Кошице / Ужгород), від нього залежать ціни
     availability.js        — розрахунок вільного часу (та сама логіка, що в Code.gs)
   utils/
     dom.js                 — $, el(), шина подій, toast
@@ -83,7 +87,11 @@ python serve.py
 | Фото портфоліо             | файл у `assets/img/portfolio/`, шлях у `js/data/portfolio.js` → `src` |
 | Фото «Про мене»            | `ABOUT_PHOTO` у `js/data/portfolio.js` |
 | Кольори (рожево-кавова палітра) | `css/variables.css`             |
-| Фото новорічної студії     | `NEWYEAR_PHOTO` у `js/data/portfolio.js` |
+| Ціни (окремо UAH / EUR / USD) | `price` у `js/data/services.js` |
+| Яка мова → яка валюта | `currencies` у `js/config.js` (uk → UAH, sk → EUR, en → USD) |
+| Різні ціни для Кошице / Ужгорода | `price: { kosice: {…}, uzhhorod: {…} }` у `js/data/services.js` |
+| Телефон і Instagram (кнопки в кутку, футер) | `contacts` у `js/config.js` |
+| Зимовий декор вкл/викл | `winter` у `js/config.js` |
 | Параметри видошукача (f/, витримка, ISO) | `js/modules/viewfinder.js` |
 | Зайняті дати               | `busyDates` у `js/config.js`         |
 

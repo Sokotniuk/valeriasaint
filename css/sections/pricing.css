@@ -48,6 +48,9 @@
 .price-card__price strong { font-family: var(--f-display); font-size: 48px; line-height: 1; color: var(--c-accent); }
 .price-card--featured .price-card__price strong { color: var(--c-gold); }
 .price-card__price span { font-size: 15px; color: var(--c-ink-mute); }
+/* $95 — знак валюти перед числом (англійська версія) */
+.price-card__price.is-prefix { flex-direction: row-reverse; justify-content: flex-end; }
+.price-card__price.is-prefix span { font-family: var(--f-display); font-size: 30px; color: inherit; opacity: .8; }
 
 .price-card__meta { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 18px; font-size: 13px; font-weight: 600; }
 .price-card__meta span { padding: 4px 10px; border-radius: var(--r-sm); background: var(--c-bg-alt); }

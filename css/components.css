@@ -155,3 +155,20 @@
   animation: toast-in .3s var(--ease);
 }
 @keyframes toast-in { from { opacity: 0; transform: translate(-50%, 10px); } }
+
+/* ---------- Поле телефону з вибором країни (intl-tel-input, js/modules/phone.js) ---------- */
+.phone { display: block; width: 100%; }
+.phone .iti__selected-country { border-radius: var(--r-sm) 0 0 var(--r-sm); }
+.phone .iti__selected-country-primary:hover,
+.phone .iti__selected-country:hover { background: var(--c-accent-soft); }
+.phone .iti__selected-dial-code { color: var(--c-ink); font-weight: 600; }
+.iti__dropdown-content {
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-sm);
+  box-shadow: var(--sh-lg);
+  background: var(--c-surface);
+}
+/* .field input задає свої відступи — тут повертаємо місце під іконку пошуку */
+.field .iti__search-input { padding: 10px 12px 10px 36px; border: 0; border-bottom: 1px solid var(--c-line); border-radius: 0; box-shadow: none; }
+.iti__country.iti__highlight { background: var(--c-accent-soft); }
+.iti__dial-code { color: var(--c-ink-mute); }

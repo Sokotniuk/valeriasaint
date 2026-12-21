@@ -1,0 +1,98 @@
+/* ==========================================================
+   Зимовий декор (js/modules/winter.js, вмикається CONFIG.winter):
+   гірлянда під шапкою, сніг у hero, ялинкові кульки в секціях.
+   ========================================================== */
+
+/* ---------- Гірлянда ---------- */
+.garland {
+  position: absolute; left: 0; right: 0; top: 100%;
+  height: 26px;
+  display: flex; justify-content: space-between;
+  padding-inline: 1.5vw;
+  pointer-events: none;
+}
+/* провід — пологі дуги */
+.garland::before {
+  content: "";
+  position: absolute; inset: -14px 0 auto 0; height: 28px;
+  background: radial-gradient(ellipse 40px 18px at 50% 0, transparent 95%, rgba(var(--rgb-gold-light), .35) 96%, transparent 100%) 0 0 / 80px 28px repeat-x;
+}
+.garland__bulb {
+  position: relative;
+  width: 7px; height: 10px;
+  margin-top: calc(2px + 4px * sin(var(--i) * 1.3rad));
+  border-radius: 50% 50% 45% 45%;
+  background: var(--c-gold-light);
+  box-shadow: 0 0 10px 2px rgba(var(--rgb-gold), .8);
+  animation: twinkle 2.4s ease-in-out infinite;
+  animation-delay: var(--delay);
+}
+.garland__bulb::before { /* цоколь */
+  content: ""; position: absolute; left: 1.5px; top: -3px; width: 4px; height: 3px;
+  border-radius: 1px; background: rgba(var(--rgb-cream), .5);
+}
+.garland__bulb:nth-child(3n)   { background: #f6b6c4; box-shadow: 0 0 10px 2px rgba(246, 182, 196, .8); }
+.garland__bulb:nth-child(3n+1) { background: #fff4f1; box-shadow: 0 0 10px 2px rgba(255, 244, 241, .7); }
+@keyframes twinkle { 50% { opacity: .35; box-shadow: none; } }
+
+/* щоб гірлянда не наїжджала на верхній рядок видошукача */
+.is-winter .vf { top: calc(var(--header-h) + 30px); }
+
+/* ---------- Сніг у hero ---------- */
+.snow { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+/* ---------- Ялинкові кульки ---------- */
+.has-baubles { position: relative; }
+.baubles {
+  position: absolute; top: 0; z-index: 1;
+  display: flex; gap: 22px; align-items: flex-start;
+  pointer-events: none;
+}
+.baubles--right { right: clamp(16px, 6vw, 90px); }
+.baubles--left  { left: clamp(16px, 6vw, 90px); }
+
+.bauble {
+  position: relative;
+  display: block;
+  width: var(--size);
+  height: calc(var(--len) + var(--size));
+  transform-origin: 50% 0;
+  animation: swing 4.5s ease-in-out infinite alternate;
+  animation-delay: var(--delay);
+}
+/* нитка */
+.bauble::before {
+  content: ""; position: absolute; left: 50%; top: 0;
+  width: 1px; height: var(--len);
+  background: linear-gradient(rgba(var(--rgb-gold-dark), .1), rgba(var(--rgb-gold-dark), .6));
+}
+/* куля з відблиском */
+.bauble i {
+  position: absolute; left: 0; bottom: 0;
+  width: var(--size); height: var(--size);
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 30%, #fff 0 8%, var(--b-light) 22%, var(--b-mid) 58%, var(--b-dark) 100%);
+  box-shadow: 0 8px 18px -6px rgba(var(--rgb-shadow), .45);
+}
+/* ковпачок */
+.bauble i::before {
+  content: ""; position: absolute; left: 50%; top: -4px;
+  width: 30%; height: 6px; transform: translateX(-50%);
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--c-gold-dark), var(--c-gold-light), var(--c-gold-dark));
+}
+.bauble--rose  { --b-light: #f7c6cf; --b-mid: var(--c-accent); --b-dark: var(--c-accent-dark); }
+.bauble--gold  { --b-light: #fbe3dc; --b-mid: var(--c-gold); --b-dark: var(--c-gold-dark); }
+.bauble--cream { --b-light: #fffaf9; --b-mid: #f1dcd6; --b-dark: #c9a79f; }
+
+@keyframes swing { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
+
+@media (max-width: 720px) {
+  .garland__bulb:nth-child(n+19) { display: none; }
+  .baubles { transform: scale(.75); transform-origin: top; }
+  .baubles--left { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .garland__bulb, .bauble { animation: none; }
+}

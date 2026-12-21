@@ -1,4 +1,4 @@
-/** Контент, що не має власної логіки: бренд, Instagram, фото «Про мене», правила, відгуки */
+/** Контент, що не має власної логіки: бренд, Instagram, фото «Про мене», правила (відгуки — js/modules/reviews.js) */
 import { $, $$, el, on } from '../utils/dom.js';
 import { photoFrame } from '../utils/placeholder.js';
 import { t } from '../i18n/index.js';
@@ -29,6 +29,33 @@ function renderInstagram() {
   if (dm) dm.href = `https://ig.me/m/${user}`;
 }
 
+const PHONE_ICON = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>';
+const telHref = (phone) => `tel:${phone.replace(/[^\d+]/g, '')}`;
+
+/** Телефон у футері + закріплені кнопки «Instagram» і «Зателефонувати» в кутку екрана */
+function renderContacts() {
+  const { instagram, phone } = CONFIG.contacts;
+  const footerPhone = $('[data-phone]');
+  if (footerPhone) {
+    footerPhone.href = telHref(phone);
+    footerPhone.innerHTML = PHONE_ICON;
+    footerPhone.append(phone);
+  }
+
+  const dock = $('[data-contact-dock]');
+  if (!dock) return;
+  const button = (cls, href, icon, label, value, external) => {
+    const a = el('a', { class: `dock__btn ${cls}`, href, 'aria-label': `${label}: ${value}`, ...(external && { target: '_blank', rel: 'noopener' }) });
+    a.innerHTML = icon;
+    a.append(el('span', { class: 'dock__label' }, el('small', {}, label), value));
+    return a;
+  };
+  dock.replaceChildren(
+    button('dock__btn--insta', `https://instagram.com/${instagram}`, INSTAGRAM_ICON, 'Instagram', `@${instagram}`, true),
+    button('dock__btn--phone', telHref(phone), PHONE_ICON, t('contacts.call'), phone, false),
+  );
+}
+
 function renderAboutPhoto() {
   $('[data-about-photo]')?.replaceWith(photoFrame({ src: ABOUT_PHOTO, alt: CONFIG.brand.name, seed: 3 }));
 }
@@ -53,21 +80,12 @@ function renderRules() {
   }));
 }
 
-/** @param {boolean} visible — при перемальовуванні (зміна мови) одразу показуємо, без анімації появи */
-function renderReviews(visible = false) {
-  $('[data-reviews]')?.replaceChildren(...t('reviews.items').map((r) => el('article', { class: `card review reveal${visible ? ' is-visible' : ''}` },
-    el('div', { class: 'review__stars', 'aria-label': t('reviews.stars') }, '★★★★★'),
-    el('p', { class: 'review__text' }, r.text),
-    el('div', { class: 'review__author' },
-      el('span', { class: 'review__avatar' }, r.name[0]),
-      el('div', {}, el('strong', {}, r.name), el('small', {}, r.type))))));
-}
 
 export function initContent() {
   renderBrand();
   renderInstagram();
+  renderContacts();
   renderAboutPhoto();
   renderRules();
-  renderReviews();
-  on('lang:change', () => { renderRules(); renderReviews(true); });
+  on('lang:change', () => { renderRules(); renderContacts(); });
 }

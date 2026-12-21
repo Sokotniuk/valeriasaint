@@ -51,10 +51,12 @@ function toPayload(order) {
   const locale = getIntlLocale(lang);
   const tr = (key, vars) => tIn(lang, key, vars);
   const packageName = tr(`packages.${order.packageId}.name`);
+  const cityName = tr(`cities.${order.city}`);
   const categoryName = tr(`categories.${order.categoryId}`);
   const date = humanDate(order.date, locale);
   const extras = order.addonIds.map((id) => tr(`addons.${id}`)).join(', ');
-  const totalText = money(order.total, locale);
+  const cur = { locale, currency: order.currency };
+  const totalText = money(order.total, cur);
   const messenger = order.messenger === 'call' ? tr('booking.call') : order.messenger;
 
   return {
@@ -64,6 +66,7 @@ function toPayload(order) {
     time: order.time,
     durationMin: order.durationMin,
     categoryName,
+    city: cityName,
     packageName,
     extras,
     totalText,
@@ -73,11 +76,12 @@ function toPayload(order) {
     comment: order.comment,
     lang: LANGS.find((l) => l.code === order.lang)?.label ?? order.lang,
     // для листа
-    subject: tr('email.subject', { id: order.id, package: packageName, date: `${date}, ${order.time}` }),
+    subject: tr('email.subject', { id: order.id, package: `${packageName} · ${cityName}`, date: `${date}, ${order.time}` }),
     summary: [
       [tr('email.number'), order.id],
+      [tr('email.city'), cityName],
       [tr('email.shoot'), categoryName],
-      [tr('email.package'), `${packageName} (${money(order.packagePrice, locale)})`],
+      [tr('email.package'), `${packageName} (${money(order.packagePrice, cur)})`],
       [tr('email.datetime'), `${date}, ${order.time}`],
       [tr('email.duration'), `${order.durationMin} ${tr('units.min')}`],
       [tr('email.location'), order.location || '—'],
@@ -117,17 +121,19 @@ const packageName = (order) => t(`packages.${order.packageId}.name`);
 const messengerName = (value) => (value === 'call' ? t('booking.call') : value);
 
 /** Рядок для «Мої заявки» — без номера */
-export const orderTitle = (order) => `${packageName(order)} · ${humanDate(order.date)}, ${order.time}`;
+export const orderTitle = (order) => [packageName(order), order.city && t(`cities.${order.city}`), `${humanDate(order.date)}, ${order.time}`]
+  .filter(Boolean).join(' · ');
 
 /** Текст заявки поточною мовою — клієнт може скопіювати й надіслати в Instagram */
 export function orderToText(order) {
   const lines = [
     t('order.title'),
     `${t(`categories.${order.categoryId}`)} — ${packageName(order)}`,
+    order.city && `${t('order.city')}: ${t(`cities.${order.city}`)}`,
     `${t('order.date')}: ${humanDate(order.date)}, ${order.time}`,
     order.location && `${t('order.location')}: ${order.location}`,
     order.addonIds.length && `${t('order.extras')}: ${order.addonIds.map((id) => t(`addons.${id}`)).join(', ')}`,
-    `${t('order.total')}: ${money(order.total)}`,
+    `${t('order.total')}: ${money(order.total, { currency: order.currency })}`,
     `${t('order.contact')}: ${order.name}, ${t('order.phone')} ${order.phone} (${messengerName(order.messenger)})`,
     order.comment && `${t('order.wishes')}: ${order.comment}`,
   ];

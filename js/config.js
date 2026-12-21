@@ -12,10 +12,20 @@ export const CONFIG = {
 
   contacts: {
     instagram: 'valeriia_photografer', // без @
+    phone: '+421 950 624 615',         // кнопка «Зателефонувати» і футер
   },
 
+  /** Зимовий декор: гірлянда, сніг у hero, ялинкові кульки. Після сезону — false */
+  winter: true,
+
+  /** Міста зйомки (назви — у перекладах: cities.*) і місто за замовчуванням для кожної мови */
+  cities: ['kosice', 'uzhhorod'],
+  cityByLang: { uk: 'uzhhorod', sk: 'kosice', en: 'kosice' },
+
+  /** Валюта цін для кожної мови сайту (ціни — js/data/services.js) */
+  currencies: { uk: 'UAH', sk: 'EUR', en: 'USD' },
+
   booking: {
-    currency: 'UAH',               // код валюти ISO 4217 (наприклад, 'EUR')
 
     /**
      * Адреса бекенду на Google Apps Script (див. backend/SETUP.md).

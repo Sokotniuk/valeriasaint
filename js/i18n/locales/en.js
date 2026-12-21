@@ -12,7 +12,6 @@ export default {
     portfolio: 'Portfolio',
     pricing: 'Prices',
     process: 'How it works',
-    newyear: 'New Year',
     rules: 'Terms',
     book: 'Book now',
   },
@@ -35,26 +34,6 @@ export default {
     statDays: 'days to final photos',
   },
 
-  newyear: {
-    eyebrow: 'Seasonal offer',
-    title: 'New Year <em>studio</em>',
-    lead: 'A cosy festive set where everything is ready for the shoot. Just come in a good mood — I will take care of the light, posing and atmosphere.',
-    features: [
-      { t: 'Ready-made decor', d: 'A Christmas tree, warm lights, blankets and festive props — nothing to bring along.' },
-      { t: 'For everyone', d: 'Individual, couple, family and kids sessions. Kids absolutely love it.' },
-      { t: 'Short sessions', d: 'From 15 minutes: easy to fit into a busy pre-holiday schedule.' },
-      { t: 'Photos before the holidays', d: 'Choose express editing and get them in time for cards and gifts.' },
-    ],
-    tipsTitle: 'How to prepare',
-    tips: [
-      'Plain clothes in warm or pastel tones — no big logos',
-      'For families — outfits in one colour palette, but not identical',
-      'Feel free to bring your own little things: a toy, a mug, a favourite sweater',
-    ],
-    note: 'Dates are limited — book in advance.',
-    cta: 'New Year packages',
-    book: 'Book now',
-  },
 
   portfolio: {
     eyebrow: 'Portfolio',
@@ -65,7 +44,6 @@ export default {
     next: 'Next',
     filters: {
       all: 'All',
-      newyear: 'New Year',
       individual: 'Individual',
       love: 'Love Story',
       family: 'Family',
@@ -84,10 +62,14 @@ export default {
     selected: 'Package “{name}” selected',
   },
 
+  cities: {
+    kosice: 'Košice',
+    uzhhorod: 'Uzhhorod',
+  },
+
   categories: {
     individual: 'Individual',
     family: 'Family & Love Story',
-    newyear: 'New Year studio',
   },
 
   packages: {
@@ -120,21 +102,6 @@ export default {
       name: 'Family +',
       desc: 'A big family or two locations',
       features: ['Up to 10 people', '80 edited photos', '2 locations', '10 retouched photos', 'Ready in 14 days'],
-    },
-    'ny-mini': {
-      name: 'Mini',
-      desc: 'A quick festive shoot',
-      features: ['1–2 people', '10 edited photos', 'Fully decorated set', 'Ready in 7 days'],
-    },
-    'ny-family': {
-      name: 'Family',
-      desc: 'For couples and families with kids',
-      features: ['Up to 5 people', '20 edited photos', 'New Year props', 'Ready in 7 days'],
-    },
-    'ny-premium': {
-      name: 'Premium',
-      desc: 'A longer shoot with an outfit change',
-      features: ['Up to 8 people', '30 edited photos', 'Outfit change', '3 photos with fine retouching', 'Ready in 5 days'],
     },
   },
 
@@ -177,6 +144,23 @@ export default {
     eyebrow: 'Reviews',
     title: 'What clients say',
     stars: '5 out of 5',
+    starsOf: '{n} out of 5',
+    leave: 'Leave a review',
+    formTitle: 'Your review',
+    formSub: 'Thank you for taking a minute! Your review will appear on the site after moderation.',
+    rating: 'Rating',
+    name: 'Your name',
+    shoot: 'Type of shoot',
+    text: 'Review',
+    textPh: 'How did the shoot go, what did you like…',
+    send: 'Send review',
+    thanks: 'Thank you for your review! It will appear on the site after moderation.',
+    thanksPublished: 'Thank you for your review! It is already on the site.',
+    sendError: 'Could not send the review. Please try later or message me on Instagram.',
+    errors: {
+      name: 'Please enter your name',
+      text: 'Please write at least a few words (10+ characters)',
+    },
     items: [
       { name: 'Client name', type: 'Session type', text: 'A client review will go here. For now this is placeholder text showing how the block will look.' },
       { name: 'Client name', type: 'Session type', text: 'A client review will go here. For now this is placeholder text showing how the block will look.' },
@@ -185,6 +169,7 @@ export default {
   },
 
   booking: {
+    city: 'City',
     eyebrow: 'Booking',
     title: 'Place an order',
     sub: 'Fill in the form — the price is calculated automatically.',
@@ -223,6 +208,9 @@ export default {
     errors: {
       name: 'Please enter your name',
       phone: 'Please check the phone number',
+      phoneShort: 'The number is too short for the selected country',
+      phoneLong: 'The number is too long for the selected country',
+      phoneCountry: 'Please choose a country from the list',
       date: 'Please choose a date',
       time: 'Please choose a time',
       slotTaken: 'This time was just booked — please choose another one.',
@@ -243,6 +231,7 @@ export default {
   },
 
   order: {
+    city: 'City',
     title: 'Photo session request',
     date: 'Date',
     location: 'Location',
@@ -254,6 +243,7 @@ export default {
   },
 
   email: {
+    city: 'City',
     subject: 'New request {id} · {package}, {date}',
     number: 'Request number',
     shoot: 'Session',
@@ -268,6 +258,11 @@ export default {
     messenger: 'Preferred contact',
     comment: 'Wishes',
     siteLang: 'Client site language',
+  },
+
+  contacts: {
+    label: 'Contacts',
+    call: 'Call',
   },
 
   footer: { rights: 'All rights reserved.' },
