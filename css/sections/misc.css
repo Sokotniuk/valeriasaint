@@ -99,13 +99,15 @@
 .dock__label { display: flex; flex-direction: column; font-size: 14px; font-weight: 600; line-height: 1.15; white-space: nowrap; }
 .dock__label small { font-size: 11px; font-weight: 500; opacity: .85; }
 
-/* на телефоні — компактні круглі кнопки, щоб не закривали форму */
-@media (max-width: 720px) {
-  .contact-dock { right: 14px; bottom: 14px; }
+/* на планшеті й телефоні — компактні круглі кнопки, щоб не закривали форму і видошукач */
+@media (max-width: 1180px) {
   .dock__btn { width: 50px; height: 50px; min-width: 0; padding: 0; justify-content: center; }
   .dock__label { display: none; }
 }
+@media (max-width: 720px) {
+  .contact-dock { right: 14px; bottom: 14px; }
+}
 /* нижній рядок видошукача в hero — лівіше закріплених кнопок */
 .vf__bottom { right: 250px; }
-@media (max-width: 1180px) { .vf__meter { display: none; } }
-@media (max-width: 720px) { .vf__bottom { right: 64px; } }
+@media (max-width: 1180px) { .vf__bottom { right: 80px; } }
+@media (max-width: 720px) { .vf__bottom { right: 64px; } .vf__bottom [data-vf="iso"] { display: none; } }
