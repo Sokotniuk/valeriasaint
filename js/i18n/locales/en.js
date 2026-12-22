@@ -36,8 +36,8 @@ export default {
 
 
   portfolio: {
-    eyebrow: 'Portfolio',
-    title: 'Selected work',
+    eyebrow: 'Gallery',
+    title: 'Portfolio',
     open: 'Open photo',
     close: 'Close',
     prev: 'Previous',

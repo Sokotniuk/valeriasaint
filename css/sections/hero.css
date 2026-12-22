@@ -42,8 +42,8 @@
   letter-spacing: -.02em;
   /* золотий «металік» + рухомий відблиск */
   background:
-    linear-gradient(105deg, transparent 40%, rgba(255, 240, 236, .85) 50%, transparent 60%) 0 0 / 250% 100% no-repeat,
-    linear-gradient(180deg, #fde9e3 0%, #ebb4a9 38%, #a35d68 55%, #f3c7bc 72%, #c4878b 100%);
+    linear-gradient(105deg, transparent 40%, rgba(255, 248, 236, .85) 50%, transparent 60%) 0 0 / 250% 100% no-repeat,
+    linear-gradient(180deg, #fbf0df 0%, #e2c39c 38%, #b48c62 55%, #efd9b9 72%, #cba67c 100%);
   -webkit-background-clip: text;
           background-clip: text;
   color: transparent;

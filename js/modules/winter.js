@@ -10,9 +10,9 @@ import { $, el, prefersReducedMotion } from '../utils/dom.js';
 const BULBS = 34;
 const BAUBLE_SPOTS = [
   // секція, бік, кульки: [довжина нитки px, розмір px, колір]
-  ['#about',   'right', [[70, 34, 'rose'], [120, 26, 'gold'], [48, 20, 'cream']]],
-  ['#reviews', 'left',  [[90, 30, 'gold'], [50, 22, 'rose']]],
-  ['#booking', 'right', [[60, 28, 'cream'], [110, 34, 'rose']]],
+  ['#about',   'right', [[70, 34, 'cocoa'], [120, 26, 'gold'], [48, 20, 'cream']]],
+  ['#reviews', 'left',  [[90, 30, 'gold'], [50, 22, 'cocoa']]],
+  ['#booking', 'right', [[60, 28, 'cream'], [110, 34, 'cocoa']]],
 ];
 
 function garland(header) {
@@ -70,7 +70,7 @@ function snow(hero) {
     ctx.clearRect(0, 0, w, h);
     for (const f of flakes) {
       ctx.globalAlpha = f.alpha;
-      ctx.fillStyle = '#fff4f1';
+      ctx.fillStyle = '#fff7e8';
       ctx.beginPath();
       ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
       ctx.fill();

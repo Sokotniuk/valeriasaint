@@ -52,7 +52,7 @@ main { counter-reset: frame; }
 
 /* ---------- Портфоліо: рамка автофокусу при наведенні ---------- */
 .gallery__item::before {
-  --vf: rgba(255, 250, 249, .95);
+  --vf: rgba(255, 253, 249, .95);
   content: "";
   position: absolute; inset: 16px; z-index: 2;
   pointer-events: none;

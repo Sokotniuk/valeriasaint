@@ -36,8 +36,8 @@ export default {
 
 
   portfolio: {
-    eyebrow: 'Портфоліо',
-    title: 'Обрані роботи',
+    eyebrow: 'Галерея',
+    title: 'Портфоліо',
     open: 'Відкрити фото',
     close: 'Закрити',
     prev: 'Попереднє',

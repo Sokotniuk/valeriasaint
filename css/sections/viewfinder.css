@@ -75,7 +75,7 @@
 /* Спалах при «знімку» */
 .vf__flash {
   position: fixed; inset: 0;
-  background: #fff8f5;
+  background: #fffaf2;
   opacity: 0;
   pointer-events: none;
 }

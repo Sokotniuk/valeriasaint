@@ -1,13 +1,13 @@
 import { el } from './dom.js';
 
-/** Теплі градієнти для заглушок замість фото — рожево-кавові, в тон палітри сайту */
+/** Теплі градієнти для заглушок замість фото — бежево-коричневі, в тон палітри сайту */
 const GRADIENTS = [
-  'linear-gradient(160deg, #f0d2cc, #9a6460)',
-  'linear-gradient(200deg, #e6c3bb, #6b4440)',
-  'linear-gradient(150deg, #f3d9d6, #b4707e)',
-  'linear-gradient(170deg, #f4d2cb, #ad5269)',
-  'linear-gradient(190deg, #dcc4bd, #4d2f30)',
-  'linear-gradient(140deg, #f2ddd6, #a8686a)',
+  'linear-gradient(160deg, #ecdcc6, #a58465)',
+  'linear-gradient(200deg, #dfcbb1, #7d6048)',
+  'linear-gradient(150deg, #f1e4d2, #b8977a)',
+  'linear-gradient(170deg, #ecd9bf, #96714f)',
+  'linear-gradient(190deg, #d8c4ab, #6a5140)',
+  'linear-gradient(140deg, #f3e8d9, #a88a6c)',
 ];
 
 /**

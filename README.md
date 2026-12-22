@@ -86,7 +86,7 @@ python serve.py
 | Ціни, тривалість пакетів   | `js/data/services.js`                |
 | Фото портфоліо             | файл у `assets/img/portfolio/`, шлях у `js/data/portfolio.js` → `src` |
 | Фото «Про мене»            | `ABOUT_PHOTO` у `js/data/portfolio.js` |
-| Кольори (рожево-кавова палітра) | `css/variables.css`             |
+| Кольори (бежево-коричнева палітра)| `css/variables.css`             |
 | Ціни (окремо UAH / EUR / USD) | `price` у `js/data/services.js` |
 | Яка мова → яка валюта | `currencies` у `js/config.js` (uk → UAH, sk → EUR, en → USD) |
 | Різні ціни для Кошице / Ужгорода | `price: { kosice: {…}, uzhhorod: {…} }` у `js/data/services.js` |

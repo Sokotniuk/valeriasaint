@@ -31,8 +31,8 @@
   content: ""; position: absolute; left: 1.5px; top: -3px; width: 4px; height: 3px;
   border-radius: 1px; background: rgba(var(--rgb-cream), .5);
 }
-.garland__bulb:nth-child(3n)   { background: #f6b6c4; box-shadow: 0 0 10px 2px rgba(246, 182, 196, .8); }
-.garland__bulb:nth-child(3n+1) { background: #fff4f1; box-shadow: 0 0 10px 2px rgba(255, 244, 241, .7); }
+.garland__bulb:nth-child(3n)   { background: #f0c98f; box-shadow: 0 0 10px 2px rgba(240, 201, 143, .8); }
+.garland__bulb:nth-child(3n+1) { background: #fff7e8; box-shadow: 0 0 10px 2px rgba(255, 247, 232, .7); }
 @keyframes twinkle { 50% { opacity: .35; box-shadow: none; } }
 
 /* щоб гірлянда не наїжджала на верхній рядок видошукача */
@@ -81,9 +81,9 @@
   border-radius: 2px;
   background: linear-gradient(90deg, var(--c-gold-dark), var(--c-gold-light), var(--c-gold-dark));
 }
-.bauble--rose  { --b-light: #f7c6cf; --b-mid: var(--c-accent); --b-dark: var(--c-accent-dark); }
-.bauble--gold  { --b-light: #fbe3dc; --b-mid: var(--c-gold); --b-dark: var(--c-gold-dark); }
-.bauble--cream { --b-light: #fffaf9; --b-mid: #f1dcd6; --b-dark: #c9a79f; }
+.bauble--cocoa  { --b-light: #dcbf9f; --b-mid: var(--c-accent); --b-dark: var(--c-accent-dark); }
+.bauble--gold  { --b-light: #f8ead5; --b-mid: var(--c-gold); --b-dark: var(--c-gold-dark); }
+.bauble--cream { --b-light: #fffdf9; --b-mid: #efe2d0; --b-dark: #c4aa8b; }
 
 @keyframes swing { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
 

@@ -36,8 +36,8 @@ export default {
 
 
   portfolio: {
-    eyebrow: 'Portfólio',
-    title: 'Vybrané práce',
+    eyebrow: 'Galéria',
+    title: 'Portfólio',
     open: 'Otvoriť fotku',
     close: 'Zavrieť',
     prev: 'Predchádzajúca',
