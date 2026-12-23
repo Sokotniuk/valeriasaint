@@ -9,7 +9,7 @@ import { $, $$, el, on, toast } from '../utils/dom.js';
 import { money, humanDate, addDays, priceOf, currencyFor } from '../utils/format.js';
 import { t } from '../i18n/index.js';
 import { CONFIG } from '../config.js';
-import { CATEGORIES, ADDONS, findPackage } from '../data/services.js';
+import { PACKAGES, SHOOT_TYPES, ADDONS, findPackage } from '../data/services.js';
 import { getAvailability } from '../services/api.js';
 import { freeSlots } from '../services/availability.js';
 import { submitOrder, getOrders, orderToText, orderTitle, BookingError } from '../services/orders.js';
@@ -41,7 +41,7 @@ export function initBooking() {
   const schedule = { status: 'loading', days: {}, bufferMin: 30, loadedAt: 0 };
 
   const durationMin = () => {
-    const { pkg } = findPackage(pkgSelect.value);
+    const pkg = findPackage(pkgSelect.value);
     const extra = form.querySelector(`input[name="addons"][value="${EXTRA_HOUR_ADDON}"]`)?.checked ? 60 : 0;
     return pkg.duration + extra;
   };
@@ -129,21 +129,21 @@ export function initBooking() {
   }
 
   function fillCategories() {
-    const selected = catSelect.value || CATEGORIES[0].id;
-    catSelect.replaceChildren(...CATEGORIES.map((c) => el('option', { value: c.id }, t(`categories.${c.id}`))));
+    const selected = catSelect.value || SHOOT_TYPES[0];
+    catSelect.replaceChildren(...SHOOT_TYPES.map((id) => el('option', { value: id }, t(`categories.${id}`))));
     catSelect.value = selected;
   }
 
   function fillPackages(selectedId) {
-    const cat = CATEGORIES.find((c) => c.id === catSelect.value);
     pkgSelect.replaceChildren(
-      ...cat.packages.map((p) => el('option', { value: p.id }, `${t(`packages.${p.id}.name`)} — ${money(priceOf(p))}`)),
+      ...PACKAGES.map((p) => el('option', { value: p.id }, `${t(`packages.${p.id}.name`)} — ${money(priceOf(p))}`)),
     );
-    const fallback = cat.packages.find((p) => p.featured) ?? cat.packages[0];
-    pkgSelect.value = cat.packages.some((p) => p.id === selectedId) ? selectedId : fallback.id;
+    const fallback = PACKAGES.find((p) => p.featured) ?? PACKAGES[0];
+    pkgSelect.value = findPackage(selectedId) ? selectedId : fallback.id;
   }
 
   function fillAddons() {
+    $('[data-addons-group]', form).hidden = ADDONS.length === 0;
     const checked = new Set($$('input[name="addons"]:checked', form).map((i) => i.value));
     addonsRoot.replaceChildren(
       ...ADDONS.map((a) => el('label', { class: 'check' },
@@ -154,14 +154,14 @@ export function initBooking() {
 
   /* ---------- Розрахунок ---------- */
   function collect() {
-    const { category, pkg } = findPackage(pkgSelect.value);
+    const pkg = findPackage(pkgSelect.value);
     const addonIds = $$('input[name="addons"]:checked', form).map((i) => i.value);
     const currency = currencyFor();
     const city = getCity();
     const addonsSum = addonIds.reduce((sum, id) => sum + priceOf(ADDONS.find((a) => a.id === id), currency, city), 0);
     const fd = new FormData(form);
     return {
-      categoryId: category.id,
+      categoryId: catSelect.value,
       packageId: pkg.id,
       currency,
       city,
@@ -257,7 +257,6 @@ export function initBooking() {
   // Тривалість змінилась (пакет / «Додаткова година») → інші вільні дні та слоти
   const onDurationChange = () => { syncSelection(); renderSchedule(); renderSummary(); };
 
-  catSelect.addEventListener('change', () => { fillPackages(); onDurationChange(); });
   pkgSelect.addEventListener('change', onDurationChange);
   addonsRoot.addEventListener('change', onDurationChange);
   form.addEventListener('input', (e) => {
@@ -267,10 +266,8 @@ export function initBooking() {
 
   // Клік «Обрати пакет» у прайсі
   on('package:select', ({ packageId }) => {
-    const found = findPackage(packageId);
-    if (!found) return;
-    catSelect.value = found.category.id;
-    fillPackages(packageId);
+    if (!findPackage(packageId)) return;
+    pkgSelect.value = packageId;
     onDurationChange();
     toast(t('pricing.selected', { name: t(`packages.${packageId}.name`) }));
   });

@@ -7,7 +7,7 @@ export const CONFIG = {
   brand: {
     name: 'ValeriaSaint',          // великий заголовок у hero
     short: ['Valeria', 'Saint'],   // логотип: [основна частина, курсив]
-    yearsOfWork: 'n',              // досвід у бейджі біля фото
+    yearsOfWork: '1',              // досвід у бейджі біля фото
   },
 
   contacts: {

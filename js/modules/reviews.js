@@ -9,7 +9,7 @@ import { $, el, on, toast } from '../utils/dom.js';
 import { t, tIn, getLang, LANGS } from '../i18n/index.js';
 import { CONFIG } from '../config.js';
 import { humanDate } from '../utils/format.js';
-import { CATEGORIES } from '../data/services.js';
+import { SHOOT_TYPES } from '../data/services.js';
 import { getReviews, sendReview } from '../services/api.js';
 
 const stars = (n) => '★'.repeat(n) + '☆'.repeat(5 - n);
@@ -17,8 +17,8 @@ const staffLang = CONFIG.booking.notifyLang; // мова таблиці фото
 
 /** Тип зйомки зберігається мовою фотографа — на сайті показуємо мовою відвідувача */
 const shootLabel = (name) => {
-  const cat = CATEGORIES.find((c) => tIn(staffLang, `categories.${c.id}`) === name);
-  return cat ? t(`categories.${cat.id}`) : name;
+  const id = SHOOT_TYPES.find((type) => tIn(staffLang, `categories.${type}`) === name);
+  return id ? t(`categories.${id}`) : name;
 };
 
 export function initReviews() {
@@ -77,7 +77,7 @@ export function initReviews() {
     const value = select.value;
     select.replaceChildren(
       el('option', { value: '' }, '—'),
-      ...CATEGORIES.map((c) => el('option', { value: c.id }, t(`categories.${c.id}`))),
+      ...SHOOT_TYPES.map((id) => el('option', { value: id }, t(`categories.${id}`))),
     );
     select.value = value;
   }

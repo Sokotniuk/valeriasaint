@@ -72,3 +72,14 @@
 .addons__list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px 32px; }
 .addons__list li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--c-line); font-size: 15px; }
 .addons__list strong { color: var(--c-accent); white-space: nowrap; }
+
+/* Підсумок і примітка в картці пакета */
+.price-card__outro { font-family: var(--f-display); font-style: italic; font-size: 17px; line-height: 1.4; margin: -8px 0 16px; }
+.price-card__note { font-size: 13px; color: var(--c-ink-mute); margin: -12px 0 20px; }
+.price-card--featured .price-card__note { color: rgba(var(--rgb-cream), .6); }
+
+/* «Додаткова інформація» під пакетами */
+.info-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.info-list li { position: relative; padding-left: 26px; font-size: 15px; color: var(--c-ink-soft); }
+.info-list li::before { content: ""; position: absolute; left: 4px; top: .55em; width: 7px; height: 7px; border-radius: 50%; background: var(--c-gold); }
+.info-list + .addons__list { margin-top: 20px; }

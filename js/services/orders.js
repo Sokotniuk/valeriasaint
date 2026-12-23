@@ -117,7 +117,11 @@ export async function submitOrder(data) {
   return order;
 }
 
-const packageName = (order) => t(`packages.${order.packageId}.name`);
+const packageName = (order) => {
+  const key = `packages.${order.packageId}.name`;
+  const name = t(key);
+  return name === key ? order.packageId : name;
+};
 const messengerName = (value) => (value === 'call' ? t('booking.call') : value);
 
 /** Рядок для «Мої заявки» — без номера */

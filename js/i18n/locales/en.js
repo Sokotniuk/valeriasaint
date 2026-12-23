@@ -4,7 +4,7 @@ export default {
     title: '{brand} — photographer | portfolio, prices, booking',
     description: 'Portrait, family and love story photo sessions. Portfolio, prices and online booking.',
   },
-  units: { min: 'min', h: 'h', photos: '{n}+ photos' },
+  units: { min: 'min', h: 'h', photos: '{n} photos', flexible: 'by arrangement' },
 
   nav: {
     menu: 'Menu',
@@ -26,10 +26,13 @@ export default {
 
   about: {
     eyebrow: 'About me',
-    title: 'Hi! I am a photographer who loves <em>real emotions</em>',
-    p1: 'I never pose you like a mannequin. I show you what to do with your hands and how to face the light — then I simply catch the moments. Most of my clients say it is the first time they like themselves in photos.',
-    p2: 'I work in Košice and Uzhhorod and do all kinds of shoots: portraits, love stories, families and kids, folk-style, nature and creative concepts. Editing is done in my warm signature style, with natural-looking skin.',
-    years: 'years of experience',
+    title: 'Hi! My name is <em>Valeria</em>',
+    p1: 'I am a photographer, and my main goal is to capture your emotions, genuine moments and beauty in every frame.',
+    p2: 'I have been doing photography for about a year. In that time I have realised that photography, for me, is not just about beautiful pictures — it is a way to keep the special moments of life that you want to return to again and again.',
+    p3: 'I love creating atmospheric photos and working with natural emotions, light and details. It matters to me that you feel comfortable and confident during the shoot, even if you have never been in front of a camera before.',
+    p4: 'Whether you want a gentle individual session, a romantic shoot for a couple or family photos, I will help bring your ideas to life and create memories that will stay with you for a long time.',
+    p5: 'Let\'s create your story in photographs together!',
+    years: 'year in photography',
     statShoots: 'photo sessions',
     statDays: 'days to final photos',
   },
@@ -55,10 +58,15 @@ export default {
   pricing: {
     eyebrow: 'Prices',
     title: 'Photo session packages',
-    sub: 'Prices include the shoot and editing.',
+    sub: 'I offer three types of photo session, so everyone can choose the format that suits their wishes and ideas.',
     popular: 'Most popular',
     choose: 'Choose package',
-    addonsTitle: 'Extras',
+    infoTitle: 'Additional information',
+    info: [
+      'Studio rental is not included in the package price and is paid separately.',
+      'You choose the photos for editing yourself.',
+      'All photos are delivered in digital format.',
+    ],
     selected: 'Package “{name}” selected',
   },
 
@@ -69,49 +77,55 @@ export default {
 
   categories: {
     individual: 'Individual',
-    family: 'Family & Love Story',
+    love: 'Couple / Love Story',
+    family: 'Family',
   },
 
   packages: {
-    'ind-mini': {
-      name: 'Mini',
-      desc: 'A short shoot for your profile photo or social media',
-      features: ['1 look', '15 edited photos', 'Posing guidance', 'Ready in 7 days'],
+    full: {
+      name: 'Full Session',
+      features: [
+        '50 photos with colour correction and basic editing',
+        '20 photos with additional retouching',
+        'All other shots from the session as originals (unedited)',
+        'You choose the photos for editing yourself',
+        'Bonus: a short video from the shoot as a gift',
+      ],
+      note: 'Studio rental is paid separately.',
     },
-    'ind-standard': {
-      name: 'Standard',
-      desc: 'A full photo session with a couple of looks',
-      features: ['Up to 2 looks', '30 edited photos', 'All good shots unedited', 'Location scouting', 'Ready in 10 days'],
+    express: {
+      name: 'Express Session',
+      features: [
+        '25 photos with colour correction and basic editing',
+        '10 photos with additional retouching',
+        'All other shots from the session as originals (unedited)',
+        'You choose the photos for editing yourself',
+        'Bonus: a short video from the shoot as a gift',
+      ],
+      note: 'Studio rental is paid separately.',
     },
-    'ind-premium': {
-      name: 'Premium',
-      desc: 'For those who want it all',
-      features: ['Up to 3 looks', '50 edited photos', '5 photos with fine retouching', 'Styling consultation', 'Ready in 14 days'],
-    },
-    'fam-love': {
-      name: 'Love Story',
-      desc: 'A walking session for couples',
-      features: ['40 edited photos', 'Location and reference planning', 'Short video from the photos', 'Ready in 10 days'],
-    },
-    'fam-family': {
-      name: 'Family',
-      desc: 'A warm session with kids and loved ones',
-      features: ['Up to 5 people', '50 edited photos', 'Playful format for kids', 'Ready in 10 days'],
-    },
-    'fam-plus': {
-      name: 'Family +',
-      desc: 'A big family or two locations',
-      features: ['Up to 10 people', '80 edited photos', '2 locations', '10 retouched photos', 'Ready in 14 days'],
+    creative: {
+      name: 'Creative Session',
+      desc: 'An individual creative shoot — full immersion in creating your own unique photo session.',
+      features: [
+        'My services as a photographer',
+        '100 photos with colour correction and basic editing',
+        '20 photos with additional retouching',
+        'All other shots from the session as originals (unedited)',
+        'A custom concept for your shoot',
+        'A professional make-up artist',
+        'Help choosing your look and styling',
+        'Finding the right location',
+        'Full help preparing and organising the shoot',
+        'Full video coverage: filmed on a professional camera, edited and colour-graded, and delivered ready to watch',
+      ],
+      outro: 'This is not just a photo session but real creative work on the look, the atmosphere and every detail, to create special, one-of-a-kind photos.',
+      note: 'Studio rental is paid separately.',
     },
   },
 
+  // Назви доп. опцій з ціною (список опцій — ADDONS у js/data/services.js)
   addons: {
-    'extra-hour': 'Extra hour of shooting',
-    express: 'Express editing (3 days)',
-    studio: 'Studio rental (1 h)',
-    retouch: '+10 photos with fine retouching',
-    mua: 'Make-up and hair',
-    photobook: 'Photo book 20×20',
   },
 
   process: {
@@ -124,7 +138,7 @@ export default {
     s3t: 'Shoot',
     s3d: 'We shoot at a relaxed pace — I guide your poses and catch natural moments.',
     s4t: 'Final photos',
-    s4d: 'An online gallery with all edited photos, delivered on time.',
+    s4d: 'An online gallery with your edited photos and the rest of the shots as originals, delivered on time.',
   },
 
   rules: {

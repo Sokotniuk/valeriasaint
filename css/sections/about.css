@@ -48,3 +48,6 @@
   .about__badge { right: 0; }
   .stats { gap: 22px; flex-wrap: wrap; }
 }
+
+/* Заключна фраза «Давайте разом створювати…» */
+.about__cta { font-family: var(--f-display); font-style: italic; font-size: 22px; color: var(--c-accent); }

@@ -4,7 +4,7 @@ export default {
     title: '{brand} — fotografka | portfólio, cenník, rezervácia',
     description: 'Portrétne, rodinné a love story fotenia. Portfólio, cenník a online rezervácia termínu.',
   },
-  units: { min: 'min', h: 'h', photos: '{n}+ fotiek' },
+  units: { min: 'min', h: 'h', photos: '{n} fotiek', flexible: 'individuálne' },
 
   nav: {
     menu: 'Menu',
@@ -26,10 +26,13 @@ export default {
 
   about: {
     eyebrow: 'O mne',
-    title: 'Ahoj! Som fotografka, ktorá miluje <em>skutočné emócie</em>',
-    p1: 'Nestavám vás ako figuríny. Poradím, čo s rukami a ako sa postaviť k svetlu — a potom už len zachytávam momenty. Väčšina mojich klientov hovorí, že sa im na fotkách páčia prvýkrát.',
-    p2: 'Pôsobím v Košiciach a Užhorode a fotím všetky druhy fotenia: portréty, love story, rodiny a deti, národné, v prírode aj kreatívne koncepty. Úprava je v mojom teplom autorskom štýle, s prirodzenou pleťou.',
-    years: 'rokov skúseností',
+    title: 'Ahoj! Volám sa <em>Valéria</em>',
+    p1: 'Som fotografka a mojou hlavnou úlohou je zachytiť vaše emócie, úprimné chvíle a krásu v každom zábere.',
+    p2: 'Fotografii sa venujem približne rok. Za ten čas som pochopila, že fotografia pre mňa nie je len o pekných záberoch, ale o možnosti uchovať výnimočné chvíle života, ku ktorým sa chce človek vracať znova a znova.',
+    p3: 'Rada tvorím atmosférické fotografie a pracujem s prirodzenými emóciami, svetlom a detailmi. Je pre mňa dôležité, aby ste sa počas fotenia cítili pohodlne a sebaisto, aj keď ste predtým nikdy neboli pred fotoaparátom.',
+    p4: 'Či už chcete jemné individuálne fotenie, romantické fotenie pre pár alebo rodinné fotografie, pomôžem vám zrealizovať vaše nápady a vytvoriť spomienky, ktoré vám zostanú nadlho.',
+    p5: 'Poďme spolu vytvoriť váš príbeh vo fotografiách!',
+    years: 'rok vo fotografii',
     statShoots: 'fotení',
     statDays: 'dní do hotových fotiek',
   },
@@ -55,10 +58,15 @@ export default {
   pricing: {
     eyebrow: 'Cenník',
     title: 'Balíčky fotenia',
-    sub: 'Ceny zahŕňajú fotenie aj úpravu.',
+    sub: 'Ponúkam tri varianty fotenia, aby si každý mohol vybrať formát podľa svojich predstáv a nápadov.',
     popular: 'Najobľúbenejší',
     choose: 'Vybrať balíček',
-    addonsTitle: 'Doplnkové služby',
+    infoTitle: 'Doplňujúce informácie',
+    info: [
+      'Prenájom fotoštúdia nie je zahrnutý v cene balíkov a platí sa samostatne.',
+      'Fotografie na úpravu si vyberáte sami.',
+      'Všetky fotografie sa odovzdávajú v digitálnej podobe.',
+    ],
     selected: 'Vybraný balíček „{name}“',
   },
 
@@ -69,49 +77,55 @@ export default {
 
   categories: {
     individual: 'Individuálne',
-    family: 'Rodinné & Love Story',
+    love: 'Pár / Love Story',
+    family: 'Rodinné',
   },
 
   packages: {
-    'ind-mini': {
-      name: 'Mini',
-      desc: 'Krátke fotenie na profilovku alebo sociálne siete',
-      features: ['1 outfit', '15 upravených fotiek', 'Pomoc s pózovaním', 'Hotové do 7 dní'],
+    full: {
+      name: 'Full Session',
+      features: [
+        '50 fotiek s farebnou korekciou a základnou úpravou',
+        '20 fotiek s dodatočnou retušou',
+        'Všetky ostatné zábery z fotenia v origináli (bez úprav)',
+        'Fotografie na úpravu si vyberáte sami',
+        'Bonus: krátke video z fotenia ako darček',
+      ],
+      note: 'Prenájom fotoštúdia sa platí samostatne.',
     },
-    'ind-standard': {
-      name: 'Standard',
-      desc: 'Plnohodnotné fotenie s dvoma outfitmi',
-      features: ['Do 2 outfitov', '30 upravených fotiek', 'Všetky vydarené zábery bez úpravy', 'Výber lokality', 'Hotové do 10 dní'],
+    express: {
+      name: 'Express Session',
+      features: [
+        '25 fotiek s farebnou korekciou a základnou úpravou',
+        '10 fotiek s dodatočnou retušou',
+        'Všetky ostatné zábery z fotenia v origináli (bez úprav)',
+        'Fotografie na úpravu si vyberáte sami',
+        'Bonus: krátke video z fotenia ako darček',
+      ],
+      note: 'Prenájom fotoštúdia sa platí samostatne.',
     },
-    'ind-premium': {
-      name: 'Premium',
-      desc: 'Pre tých, ktorí chcú maximum',
-      features: ['Do 3 outfitov', '50 upravených fotiek', '5 fotiek s detailnou retušou', 'Konzultácia štýlu', 'Hotové do 14 dní'],
-    },
-    'fam-love': {
-      name: 'Love Story',
-      desc: 'Fotenie na prechádzke pre páry',
-      features: ['40 upravených fotiek', 'Výber lokality a inšpirácií', 'Krátke video zo záberov', 'Hotové do 10 dní'],
-    },
-    'fam-family': {
-      name: 'Rodinné',
-      desc: 'Pohodové fotenie s deťmi a blízkymi',
-      features: ['Do 5 osôb', '50 upravených fotiek', 'Hravý formát pre deti', 'Hotové do 10 dní'],
-    },
-    'fam-plus': {
-      name: 'Rodinné +',
-      desc: 'Veľká rodina alebo dve lokality',
-      features: ['Do 10 osôb', '80 upravených fotiek', '2 lokality', '10 retušovaných fotiek', 'Hotové do 14 dní'],
+    creative: {
+      name: 'Creative Session',
+      desc: 'Individuálne kreatívne fotenie — úplné ponorenie sa do tvorby vášho jedinečného fotenia.',
+      features: [
+        'Moje služby fotografky',
+        '100 fotiek s farebnou korekciou a základnou úpravou',
+        '20 fotiek s dodatočnou retušou',
+        'Všetky ostatné zábery z fotenia v origináli (bez úprav)',
+        'Návrh individuálneho konceptu fotenia',
+        'Služby profesionálneho vizážistu',
+        'Výber outfitu a štýlu',
+        'Výber vhodnej lokality',
+        'Kompletná pomoc s prípravou a organizáciou fotenia',
+        'Plnohodnotné video: natočené na profesionálnu kameru, zostrihané a farebne upravené, odovzdané v hotovej podobe',
+      ],
+      outro: 'Nie je to len fotenie, ale plnohodnotná tvorivá práca na výzore, atmosfére a každom detaile, aby vznikli výnimočné a neopakovateľné zábery.',
+      note: 'Prenájom fotoštúdia sa platí samostatne.',
     },
   },
 
+  // Назви доп. опцій з ціною (список опцій — ADDONS у js/data/services.js)
   addons: {
-    'extra-hour': 'Hodina fotenia navyše',
-    express: 'Expresná úprava (3 dni)',
-    studio: 'Prenájom štúdia (1 h)',
-    retouch: '+10 fotiek s detailnou retušou',
-    mua: 'Vizážistka a účes',
-    photobook: 'Fotokniha 20×20',
   },
 
   process: {
@@ -124,7 +138,7 @@ export default {
     s3t: 'Fotenie',
     s3d: 'Fotíme v pokojnom tempe — poradím s pózami a zachytím živé momenty.',
     s4t: 'Hotové fotky',
-    s4d: 'Online galéria so všetkými upravenými fotkami v dohodnutom termíne.',
+    s4d: 'Online galéria s upravenými fotkami a ostatnými zábermi v origináli v dohodnutom termíne.',
   },
 
   rules: {
